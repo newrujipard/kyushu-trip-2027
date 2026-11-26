@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<title>ทริปครอบครัวคิวชู 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Anuphan:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column; a summary band, then controls, then a ledger grouped by category, then assumptions. Winter Kyushu: indigo ink on paper, yuzu highlight. */
+:root{
+  --bg:#f6f7fa; --paper:#ffffff; --ink:#1b2340; --muted:#5d6584; --line:#dde1ec;
+  --accent:#2f4aa8; --accent-soft:#e7ecfb; --yuzu:#f2c230; --yuzu-soft:#fff6d6;
+  --f-display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Thai",system-ui,sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10142a; --paper:#171c36; --ink:#e7eaf6; --muted:#9aa2c4; --line:#2a3155;
+  --accent:#8ea6ff; --accent-soft:#232c55; --yuzu:#f2c230; --yuzu-soft:#3a3218; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10142a; --paper:#171c36; --ink:#e7eaf6; --muted:#9aa2c4; --line:#2a3155;
+  --accent:#8ea6ff; --accent-soft:#232c55; --yuzu:#f2c230; --yuzu-soft:#3a3218; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(26px,5vw,36px)}
+h2{font-size:20px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lede{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.summary{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
+.summary .big{font-family:var(--f-display);font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.1}
+.summary .big small{font-size:16px;font-weight:500;color:var(--muted)}
+.stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stat .v{font-size:22px;font-weight:600}
+.stat .s{font-size:13px;color:var(--muted)}
+.hl{background:var(--yuzu-soft);box-shadow:inset 0 -3px 0 var(--yuzu);padding:0 4px;border-radius:3px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;grid-column:1/-1;background:var(--line)}
+.bar span{display:block;height:100%}
+.legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ctl{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ctl label{font-weight:600;font-size:14px}
+.ctl .hint{font-size:12.5px;color:var(--muted)}
+.ctl input[type=number],.ctl select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cat{display:flex;flex-direction:column;gap:8px}
+.cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.cat-head .t{font-family:var(--f-num);font-weight:500}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r{text-align:right;white-space:nowrap}
+td .note{display:block;font-size:12.5px;color:var(--muted)}
+td.jpy{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tag.y{background:var(--yuzu-soft);color:var(--ink)}
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pp .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.pp .card .v{font-size:20px;font-weight:600}
+.pp .card .s{font-size:12.5px;color:var(--muted)}
+ul.notes{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px;max-width:70ch}
+ul.notes a{color:var(--accent)}
+@media (max-width:640px){
+  .summary{grid-template-columns:1fr 1fr}
+  .summary .main{grid-column:1/-1}
+  .controls,.pp{grid-template-columns:1fr}
+}
+
+/* ===== Tabs + trip pages ===== */
+:root{--ok:#2f8a6a;--ok-soft:#e3f3ec;--warn:#b7791f;--warn-soft:#fdf1dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#6fd1a8;--ok-soft:#173a2f;--warn:#f0b75a;--warn-soft:#3b2d14}}
+:root[data-theme="dark"]{--ok:#6fd1a8;--ok-soft:#173a2f;--warn:#f0b75a;--warn-soft:#3b2d14}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{gap:22px}
+.top{display:flex;flex-direction:column;gap:6px}
+.route{display:flex;flex-wrap:wrap;gap:4px 0;margin:2px 0 0;font-size:14px;color:var(--muted)}
+.route span:not(:last-child)::after{content:"→";margin:0 8px;color:var(--accent)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px;border-bottom:1px solid var(--line);margin-inline:-4px;padding-inline:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{color:var(--ink);background:var(--accent-soft)}
+.tabs a[aria-current="page"]{background:var(--accent);color:var(--paper)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab{display:flex;flex-direction:column;gap:18px}
+.tab[hidden]{display:none}
+.card-p{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.card-p .v{font-size:17px;font-weight:600}
+.card-p .s,.s{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.countdown{gap:14px}
+.countdown .big{font-family:var(--f-display);font-size:clamp(34px,7vw,48px);font-weight:700;line-height:1.1}
+.statusgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.st{border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.st b{font-size:14px}
+.st.ok{background:var(--ok-soft)} .st.ok b{color:var(--ok)}
+.st.warn{background:var(--warn-soft)} .st.warn b{color:var(--warn)}
+table.dates td:first-child{white-space:nowrap;color:var(--accent);font-weight:500;width:1%}
+table.bk th{font-size:12.5px;text-align:left;color:var(--muted);font-weight:600;padding:6px;border-bottom:2px solid var(--ink)}
+table.bk th.r{text-align:right}
+table.bk td{min-width:110px}
+ul.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.check li{position:relative;padding:8px 12px 8px 38px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:14.5px}
+ul.check li::before{content:"";position:absolute;left:12px;top:11px;width:16px;height:16px;border-radius:5px;border:2px solid var(--line)}
+ul.check li.done{color:var(--muted)}
+ul.check li.done::before{background:var(--ok);border-color:var(--ok)}
+ul.check li.done::after{content:"";position:absolute;left:17px;top:14px;width:5px;height:9px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* plan */
+.daypick{display:flex;gap:6px;flex-wrap:wrap}
+.daypick button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.3}
+.daypick button small{font-size:11.5px;color:var(--muted)}
+.daypick button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.daypick button[aria-pressed="true"] small{color:var(--accent-soft)}
+.day{display:flex;flex-direction:column;gap:12px}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.dayhead h2{font-size:21px}
+.dayhead .meta{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--accent);color:var(--paper)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .tm{font-family:var(--f-num);font-size:13px;color:var(--accent);padding-top:2px}
+.tl .what{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tl .what b{font-weight:600}
+.tl .what a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--yuzu);font-weight:600}
+.tl .what a::after{content:" ↗";font-size:12px;color:var(--accent)}
+.tl .what .n{font-size:13px;color:var(--muted)}
+.tl li.drive .what b{font-weight:500;color:var(--muted)}
+.tl li.opt .tm::after{content:" เลือกได้";display:block;font-family:var(--f-body);font-size:11px;color:var(--muted)}
+.tip{background:var(--yuzu-soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.stays{display:flex;flex-direction:column;gap:10px}
+.stay{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center}
+.stay .when{font-family:var(--f-num);font-size:13px;color:var(--accent)}
+.stay .links{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.stay .maplink{font-size:13px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+@media (max-width:640px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  .statusgrid{grid-template-columns:1fr 1fr}
+  .tl li{grid-template-columns:72px minmax(0,1fr)}
+  .stay{grid-template-columns:1fr}
+  .stay .links{flex-direction:row;gap:14px;align-items:flex-start}
+}
+@media (prefers-reduced-motion:no-preference){.tab{animation:fade .18s ease-out}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Family Trip ญี่ปุ่น · 23–28 ม.ค. 2027 · 10 คน · รถ Delica 2 คัน</div>
+    <h1>ทริปครอบครัวคิวชู 2027</h1>
+    <p class="route" aria-label="เส้นทาง"><span>ฟุกุโอกะ</span><span>โมจิโกะ</span><span>คิตะคิวชู</span><span>ยูฟุอิน</span><span>เบปปุ</span><span>ดาไซฟุ</span><span>ฟุกุโอกะ</span></p>
+  </header>
+
+  <nav class="tabs" aria-label="หมวด">
+    <a href="#overview" data-t="overview">ภาพรวม</a>
+    <a href="#plan" data-t="plan">แผนเที่ยว + แผนที่</a>
+    <a href="#flights" data-t="flights">ตั๋วเครื่องบิน</a>
+    <a href="#cars" data-t="cars">รถเช่า</a>
+    <a href="#stay" data-t="stay">ที่พัก</a>
+    <a href="#budget" data-t="budget">งบ + ใครจ่าย</a>
+    <a href="#todo" data-t="todo">ต้องทำ</a>
+  </nav>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="tab" data-tab="overview" aria-label="ภาพรวม">
+    <div class="countdown card-p">
+      <div class="stat"><span class="s">อีกกี่วันออกเดินทาง (คืนศุกร์ 22 ม.ค. ถึงดอนเมือง 22:30)</span><span class="big num" id="cd">–</span></div>
+      <div class="statusgrid">
+        <div class="st ok"><b>ตั๋วเครื่องบิน</b><span>ครบ 10 คน</span></div>
+        <div class="st ok"><b>รถเช่า</b><span>จ่ายแล้ว 2 คัน · รอร้านยืนยัน</span></div>
+        <div class="st ok"><b>ที่พัก</b><span>ครบ 5 คืน</span></div>
+        <div class="st warn"><b>ประกันเดินทาง</b><span>ยังไม่ซื้อ</span></div>
+      </div>
+    </div>
+
+    <h2>ใครไปบ้าง</h2>
+    <div class="grid3">
+      <div class="card-p"><div class="s">บ้านเฮียนัท</div><div class="v">เฮียนัท · พี่กิฟ · ไนซ์ (8)</div><div class="s">กลับ AirAsia FD737 → ดอนเมือง</div></div>
+      <div class="card-p"><div class="s">บ้านเจ้นุก</div><div class="v">เจ้นุก · พี่กุ้ง · โนเบล (9) · โนเบิ้ล (7)</div><div class="s">กลับ TG649 → สุวรรณภูมิ</div></div>
+      <div class="card-p"><div class="s">นิว + ครอบครัว</div><div class="v">นิว · เนย์ · แม่</div><div class="s">กลับ AirAsia FD737 → ดอนเมือง</div></div>
+    </div>
+
+    <h2>วันสำคัญที่ต้องจำ</h2>
+    <div class="tbl"><table class="dates"><tbody>
+      <tr><td class="num">20 ธ.ค. 2026</td><td>Airbnb ฟุกุโอกะตัดเงิน ฿15,916 (ยกเลิกฟรีถึง 28 ธ.ค.)</td></tr>
+      <tr><td class="num">11 ม.ค. 2027</td><td>Airbnb ยูฟุอินตัดเงิน ฿12,823 (ยกเลิกฟรีถึง 19 ม.ค.)</td></tr>
+      <tr><td class="num">16 ม.ค. 2027</td><td>Airbnb เบปปุตัดเงิน ฿26,827 · วันสุดท้ายยกเลิกรถฟรี (10:00 เวลาญี่ปุ่น)</td></tr>
+      <tr><td class="num">ศ. 22 ม.ค.</td><td>ถึงดอนเมือง อาคาร 1 ราว 22:30 · FD736 ออก 01:50 (วันที่บนตั๋ว 23 JAN)</td></tr>
+      <tr><td class="num">ส. 23 ม.ค.</td><td>ถึงฟุกุโอกะ 08:55 · โทรเรียกรถร้าน Relax มารับ · รับรถ 10:00</td></tr>
+      <tr><td class="num">พฤ. 28 ม.ค.</td><td><b>คืนรถ 07:00</b> · FD737 ออก 10:00 · TG649 ออก 11:40</td></tr>
+    </tbody></table></div>
+
+    <h2>ลิงก์อื่น</h2>
+    <ul class="notes">
+      <li><a href="https://claude.ai/artifact/Tyc8PS19onsYppyfu5MfDd" target="_blank" rel="noopener">เอกสารแผนเที่ยวละเอียด (Docs)</a> — เวลาเปิด-ปิด แหล่งข้อมูล และกติกาคืนภาษีแบบใหม่</li>
+    </ul>
+  </section>
+
+  <!-- ===== PLAN ===== -->
+  <section class="tab" data-tab="plan" aria-label="แผนเที่ยว" hidden>
+    <p class="lede" style="margin:0">กดชื่อสถานที่เพื่อเปิด Google Maps นำทาง หรือกด "เส้นทางทั้งวัน" เพื่อดูทุกจุดของวันนั้นต่อกัน เวลาขับเป็นค่าประมาณ หน้าหนาวเผื่อเพิ่ม 20–30%</p>
+    <div class="daypick" id="daypick" role="group" aria-label="เลือกวัน"></div>
+    <div id="days"></div>
+  </section>
+
+  <!-- ===== FLIGHTS ===== -->
+  <section class="tab" data-tab="flights" aria-label="ตั๋วเครื่องบิน" hidden>
+    <div class="grid2">
+      <div class="card-p leg"><div class="s">ขาไป · ส. 23 ม.ค. (ออกคืนศุกร์)</div><div class="v">FD736 ดอนเมือง 01:50 → ฟุกุโอกะ 08:55</div><div class="s">ทั้ง 10 คน · Thai AirAsia · DMK อาคาร 1</div></div>
+      <div class="card-p leg"><div class="s">ขากลับ · พฤ. 28 ม.ค.</div><div class="v">FD737 ฟุกุโอกะ 10:00 → ดอนเมือง 14:00</div><div class="s">6 คน · เคาน์เตอร์ปิด 09:00</div><div class="v" style="margin-top:8px">TG649 ฟุกุโอกะ 11:40 → สุวรรณภูมิ 15:40</div><div class="s">บ้านเจ้นุก 4 คน</div></div>
+    </div>
+    <div class="tbl"><table class="bk"><thead><tr><th>ใคร</th><th>จองผ่าน</th><th>กระเป๋าโหลด</th><th class="r">ราคา</th></tr></thead><tbody>
+      <tr><td>นิว + เนย์ ไป-กลับ<span class="note">Agoda · บัตร Premier</span></td><td>Agoda<span class="note">PNR แยกขาไป/กลับ · ดูในอีเมลนิว</span></td><td>ไป 20 กก. / กลับ 25 กก. คนละใบ</td><td class="r num">฿26,214.86</td></tr>
+      <tr><td>เฮียนัท พี่กิฟ แม่ ไนซ์ ไป-กลับ<span class="note">Agoda · พี่กิฟจอง</span></td><td>Agoda<span class="note">ดูในอีเมลพี่กิฟ</span></td><td>ไป 20 / กลับ 25 กก. (ไนซ์ไม่มีโหลด)</td><td class="r num">฿50,053.15</td></tr>
+      <tr><td>บ้านเจ้นุก ขาไป<span class="note">AirAsia ตรง · บัตร PRVI Miles เจ้นุก</span></td><td>AirAsia<span class="note">ที่นั่ง 32C–32F</span></td><td>20 กก. × 4 · เปลี่ยนฟรี 1 ครั้ง</td><td class="r num">฿30,560</td></tr>
+      <tr><td>บ้านเจ้นุก ขากลับ TG649<span class="note">แลกไมล์ ROP</span></td><td>Thai Airways<span class="note">e-ticket ในอีเมลเจ้นุก</span></td><td>23 กก. × 1 ใบต่อคน</td><td class="r num">¥127,480<span class="note">ภาษี ¥31,870 × 4</span></td></tr>
+    </tbody></table></div>
+    <ul class="notes">
+      <li>เช็คอินออนไลน์ AirAsia ด้วย PNR ของแต่ละขา (Agoda แยก PNR ไป/กลับ)</li>
+      <li>คอนเฟิร์มขาไปบ้านเจ้นุกเข้าอีเมลนิว ส่งต่อให้เจ้นุก</li>
+      <li>กรอก Visit Japan Web ทุกคนก่อนบิน</li>
+    </ul>
+  </section>
+
+  <!-- ===== CARS ===== -->
+  <section class="tab" data-tab="cars" aria-label="รถเช่า" hidden>
+    <div class="card-p">
+      <div class="s">Klook · ร้าน Relax car rental (นอกสนามบิน โทรเรียกรถมารับหลังเครื่องลง)</div>
+      <div class="v">Mitsubishi Delica D5 4WD ปี 2025 · 8 ที่นั่ง × 2 คัน</div>
+      <div class="s">รับ ส. 23 ม.ค. 10:00 · <b>คืน พฤ. 28 ม.ค. 07:00</b> · ประกัน "เพิ่มความคุ้มครองพลัส" ค่าเสียหายส่วนแรก ¥0 + NOC ¥0 · ยกเลิกฟรีก่อน 16 ม.ค. 10:00</div>
+    </div>
+    <div class="grid2">
+      <div class="card-p"><div class="s">คันที่ 1 · Klook</div><div class="v">คนขับหลัก นิว</div><div class="s">คนขับเสริม เฮียนัท · จ่ายออนไลน์แล้ว ฿13,652 (บัตรนิว) · ที่ร้าน ¥18,000</div></div>
+      <div class="card-p"><div class="s">คันที่ 2 · Klook</div><div class="v">คนขับหลัก เฮียนัท</div><div class="s">คนขับเสริม นิว · จ่ายออนไลน์แล้ว ฿13,652 (บัตรนิวสำรอง) · ที่ร้าน ¥18,000</div></div>
+    </div>
+    <h2>จ่ายที่ร้านตอนรับรถ คันละ ¥18,000</h2>
+    <div class="tbl"><table><tbody>
+      <tr><td>ยางหิมะ</td><td class="r num">¥5,500</td></tr>
+      <tr><td>บัตร ETC (เครื่องอ่านในรถฟรี) · ค่าทางด่วนจ่ายตอนคืนรถ</td><td class="r num">¥2,500</td></tr>
+      <tr><td>คนขับเสริม 1 คน</td><td class="r num">¥5,000</td></tr>
+      <tr><td>ค่าคืนรถก่อนเวลาทำการ (07:00)</td><td class="r num">¥5,000</td></tr>
+      <tr><td>มัดจำกันวงเงินบัตรเครดิต (ได้คืนหลังคืนรถ)</td><td class="r num">¥10,000</td></tr>
+    </tbody></table></div>
+    <h2>ต้องพกวันรับรถ</h2>
+    <ul class="check">
+      <li>พาสปอร์ต + ใบขับขี่ไทยตัวจริง + ใบขับขี่สากล (IDP 1949) ของนิวและเฮียนัท</li>
+      <li>บัตรเครดิตมีชิป ชื่อคนขับหลักของแต่ละคัน (คันที่ 2 ใช้บัตรเฮียนัท)</li>
+      <li>เวาเชอร์ Klook ทั้ง 2 คัน (อีเมลนิว ส่งต่อคันที่ 2 ให้เฮียนัท)</li>
+      <li>คืนรถต้องเติมน้ำมันเต็มถัง เก็บใบเสร็จปั๊มไว้ให้ร้านดู</li>
+    </ul>
+    <p class="lede">นั่งคันละ 5 คนแค่แถว 1–2 แล้วพับแถว 3 ทั้งหมดเป็นที่วางกระเป๋าใบใหญ่ 5 ใบ + ใบเล็ก</p>
+  </section>
+
+  <!-- ===== STAY ===== -->
+  <section class="tab" data-tab="stay" aria-label="ที่พัก" hidden>
+    <div class="stays" id="stays"></div>
+    <p class="lede">Airbnb ทั้ง 3 ที่จอดรถฟรีพอ 2 คัน · ที่อยู่เต็มจะส่งมาในแอป Airbnb ก่อนเข้าพัก · พี่กิฟจอง Airbnb ทั้ง 4 คืน รวม ฿55,566.85</p>
+  </section>
+
+  <!-- ===== TODO ===== -->
+  <section class="tab" data-tab="todo" aria-label="ต้องทำ" hidden>
+    <ul class="check big-check">
+      <li class="done">พาสปอร์ตครบ 10 คน</li>
+      <li class="done">ตั๋วเครื่องบินครบ 10 คน</li>
+      <li class="done">ที่พักครบ 5 คืน (เรียวกังคุณคานาซากิ + Airbnb 4 คืน)</li>
+      <li class="done">ใบขับขี่สากล นิว + เฮียนัท</li>
+      <li class="done">จองรถ Delica 2 คัน (จ่ายแล้ว 26 พ.ย.)</li>
+      <li>รออีเมลยืนยันรถจาก Klook ทั้ง 2 คัน</li>
+      <li>เคลียร์เงินค่ารถที่นิวสำรองจ่าย ฿27,304 (ดูหน้า "งบ + ใครจ่าย")</li>
+      <li>ซื้อประกันเดินทางที่มีค่ารักษาพยาบาลให้ทุกคน</li>
+      <li class="done">ที่จอดรถ Airbnb ทั้ง 3 ที่ (ยูฟุอิน 3 คัน · เบปปุ 3 คัน · ฟุกุโอกะ 2 คัน)</li>
+      <li>ขอที่อยู่และที่จอด 2 คันจากเรียวกังคุณคานาซากิ</li>
+      <li>เช็คว่าเจ้นุกแลกไมล์ TG ให้พี่กุ้งและเด็กได้ครบ (nominee)</li>
+      <li>เตรียมของฝากขอบคุณคุณคานาซากิ</li>
+      <li>กรอก Visit Japan Web ทุกคน</li>
+      <li>เช็คพยากรณ์อากาศ/หิมะ คืนก่อนวันขับทางเขา (ยูฟุอิน–เบปปุ–ซาฟารี)</li>
+    </ul>
+  </section>
+
+  <!-- ===== BUDGET (existing) ===== -->
+  <section class="tab" data-tab="budget" aria-label="งบประมาณ" hidden>
+    <h2>งบประมาณทั้งทริป</h2>
+    <p class="lede">ประมาณค่าใช้จ่ายทั้งทริป ตั๋วเครื่องบินใช้ยอดที่จองจริงแล้ว (3–4 พ.ย. 2026) รถเช่าใช้ราคาจริง Klook 5 พ.ย. (Delica 8 ที่นั่ง 2 คัน) ที่พักใช้ราคาจริงจาก Booking.com / Airbnb 16 พ.ย. (แผนใหม่: โมจิโกะ 1 คืน + ยูฟุอิน 1 คืน) ค่าเข้าสถานที่เป็นราคาอ้างอิง ปรับตัวเลือกด้านล่างแล้วยอดจะคำนวณใหม่ทันที</p>
+
+
+  <section class="summary" aria-label="สรุปงบ">
+    <div class="stat main">
+      <span class="s">งบรวมทั้งทริป (รวมเผื่อฉุกเฉิน)</span>
+      <span class="big num" id="grand">–</span>
+      <span class="s">ยังไม่รวมช้อปปิ้งส่วนตัวและของฝาก</span>
+    </div>
+    <div class="stat"><span class="s">เฉลี่ยต่อคน (หาร 10)</span><span class="v num" id="avg">–</span><span class="s">รวมตั๋วเครื่องบินแล้ว</span></div>
+    <div class="stat"><span class="s">ใช้เงินเยนในญี่ปุ่น</span><span class="v num" id="jpyTotal">–</span><span class="s" id="jpyThb">–</span></div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section aria-label="ตัวเลือก" class="controls">
+    <div class="ctl">
+      <label for="rate">อัตราแลกเงิน (บาท ต่อ 1 เยน)</label>
+      <input id="rate" type="number" step="0.001" min="0.1" max="0.4" value="0.217">
+      <span class="hint">ค่ากลางตลาด 1 พ.ย. 2026 = 0.2142 ใส่ 0.217 เผื่อเรทร้านแลกเงิน</span>
+    </div>
+    <div class="ctl">
+      <label for="cont">เผื่อฉุกเฉิน / ค่าใช้จ่ายจิปาถะ</label>
+      <select id="cont"><option value="0">0%</option><option value="0.05">5%</option><option value="0.1" selected>10%</option><option value="0.15">15%</option></select>
+      <span class="hint">ค่าล็อกเกอร์ ค่าน้ำมันเกิน ค่าที่จอดเพิ่ม ฯลฯ</span>
+    </div>
+    <div class="ctl">
+      <label id="lbl-beppu">ชุดที่พัก (ยูฟุอิน + เบปปุ + ฟุกุโอกะ)</label>
+      <div class="seg" role="group" aria-labelledby="lbl-beppu">
+        <button id="b-house" aria-pressed="true" data-beppu="house">ที่จองแล้ว (Airbnb)</button>
+        
+      </div>
+      <span class="hint" id="beppuHint"></span>
+    </div>
+    <div class="ctl">
+      <label id="lbl-food">ระดับค่าอาหาร</label>
+      <div class="seg" role="group" aria-labelledby="lbl-food">
+        <button data-food="save" aria-pressed="false" id="f-save">ประหยัด</button>
+        <button data-food="mid" aria-pressed="true" id="f-mid">กลาง ๆ</button>
+        <button data-food="treat" aria-pressed="false" id="f-treat">จัดเต็ม</button>
+      </div>
+      <span class="hint" id="foodHint"></span>
+    </div>
+  </section>
+
+  <section aria-label="แต่ละบ้านจ่าย" style="display:flex;flex-direction:column;gap:12px">
+    <h2>แต่ละบ้านจ่ายเท่าไร</h2>
+    <div class="pp" id="pp"></div>
+    <div class="ctl" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px">
+      <label for="pool" style="flex:1 1 220px">กองกลางสำหรับแม่ เนย์ (บาท)</label>
+      <input id="pool" type="number" step="1000" min="0" value="30000" style="flex:0 1 160px">
+      <span class="hint" style="flex:1 1 100%" id="poolHint"></span>
+    </div>
+    <div class="tbl"><table id="people"></table></div>
+    <p class="lede" style="font-size:13px">ค่ารถ ที่พัก ทางด่วน น้ำมัน หารเท่ากัน 10 คน ค่ากิน ค่าเข้าสถานที่ และตั๋วเครื่องบินคิดตามจริงของแต่ละคน ทุกยอดรวมเผื่อฉุกเฉินแล้ว ส่วนของแม่ เนย์ ใช้กองกลางก่อน ที่ขาดหาร 3 ให้บ้านเฮียนัท บ้านเจ้นุก และนิว</p>
+  </section>
+
+  <section aria-label="ใครจ่ายอะไรไปแล้ว" style="display:flex;flex-direction:column;gap:12px">
+    <h2>ใครจ่ายอะไรไปแล้ว และต้องโอนให้ใคร</h2>
+    <p class="lede" style="margin:0">คิดจากยอดที่จ่ายจริงไปแล้วเท่านั้น ไม่ใช่ยอดประมาณการ ใครออกเงินแทนคนอื่น ระบบจะคำนวณว่าใครต้องโอนคืนใคร ของส่วนกลาง (ที่พัก รถ น้ำมัน ฯลฯ) หารเท่ากัน 10 คน ค่าตั๋วคิดตามจริงรายคน ส่วนของแม่ เนย์ ใช้กองกลางก่อน ที่ขาดหาร 3 บ้าน</p>
+    <div class="tbl"><table id="paidTbl"></table></div>
+    <div class="pp" id="netCards"></div>
+    <div class="ctl" style="gap:8px"><label>สรุปการโอนตอนนี้ (โอนให้น้อยครั้งที่สุด)</label><div id="xfer"></div><span class="hint" id="xferHint"></span></div>
+  </section>
+
+  <section id="ledger" aria-label="รายละเอียด" style="display:flex;flex-direction:column;gap:24px"></section>
+
+  <section aria-label="สมมติฐาน" style="display:flex;flex-direction:column;gap:10px">
+    <h2>ตัวเลขมาจากไหน</h2>
+    <ul class="notes">
+      <li>ตั๋วเครื่องบินจองครบแล้ว: นิว+เนย์ Agoda 26,214.86 บาท · บ้านเจ้นุกขาไป AirAsia 30,560 บาท · TG649 ภาษี ¥31,870/คน · กลุ่มพี่กิฟ (พี่กิฟ เฮียนัท แม่ ไนซ์) Agoda 50,053.15 บาท — ตั๋วคนละ ~9,961 + กระเป๋าคนละ ~3,403 (ไนซ์ไม่มีกระเป๋า)</li>
+      <li>รถเช่าจองแล้ว 26 พ.ย. 2026 (นิวจ่าย): Mitsubishi Delica D5 4WD ปี 2025 8 ที่นั่ง (รับประกันรุ่น) ร้าน Relax car rental · ฿13,652/คัน แพ็กเกจเพิ่มความคุ้มครองพลัส · คืนรถ 07:00 มีค่าคืนก่อนเวลาทำการ ¥5,000/คัน · บริการเสริมของร้าน: ยางหิมะ ¥5,500 · บัตร ETC ¥2,500 · คนขับเสริม ¥5,000/คน · มัดจำกันวงเงินบัตร ¥10,000/คัน คืนหลังคืนรถ</li>
+      <li>ระยะขับรวมราว 550 กม. ต่อคัน ทางด่วนหลัก: สนามบิน → โมจิ, คิตะคิวชู → ยูฟุอิน, เบปปุ → ดาไซฟุ · ดีเซลฟุกุโอกะ ¥158/ลิตร (26 ต.ค. 2026)</li>
+      <li>ที่พัก (เช็ค 15–16 พ.ย. 2026 สำหรับ 10 คน ทั้งบ้าน รวมภาษี/ค่าธรรมเนียม): ตัวที่แนะนำ ฿57,278 · ชุดประหยัด ฿37,084 · งบเดิม (เบปปุ 2 คืน + ฟุกุโอกะ 1 คืน ไม่มียูฟุอิน) ≈ ฿39,060 · รายละเอียดและรูปอยู่ในไฟล์ Kyushu-Lodging-Options.pdf</li>
+      <li>ค่าเข้า: อควาเรียม Kaikyokan ¥2,000/เด็ก ¥900, Umitamago ¥3,000/¥1,500, พิพิธภัณฑ์ไดโนเสาร์ ¥600/¥240, African Safari ¥2,600/¥1,500 + Jungle Bus ¥1,500, บัตรรวมบ่อนรก 7 แห่ง ¥2,200/¥900</li>
+      <li>เรียวกังคุณคานาซากิพักฟรี 1 คืน (เปลี่ยนจาก 2 คืนเมื่อ 10 พ.ย.) ใส่ค่าของฝากขอบคุณ ¥15,000 · ตัดสวนสัตว์ Itozu ออก เพิ่มอควาเรียม 2 แห่ง · หอยนางรม Buzen รวมอยู่ในค่าอาหาร</li>
+    </ul>
+  </section>
+  </section>
+</div>
+
+<script>
+const ADULTS=7, KIDS=3, PEOPLE=10;
+const state={beppu:"house",food:"mid"};
+const FOOD={save:{a:3500,k:2200,h:"ผู้ใหญ่ ¥3,500 / เด็ก ¥2,200 ต่อวัน (คอนบินิ ร้านเครือ)"},
+            mid:{a:5000,k:3000,h:"ผู้ใหญ่ ¥5,000 / เด็ก ¥3,000 ต่อวัน (มื้อเย็นร้านปกติ)"},
+            treat:{a:7500,k:4000,h:"ผู้ใหญ่ ¥7,500 / เด็ก ¥4,000 ต่อวัน (ยากินิกุ ซูชิ ไคเซกิ)"}};
+const DAYS=5.5;
+const BEPPU={house:{h:"พี่กิฟจองผ่าน Airbnb ครบ 4 คืนแล้ว รวม ฿55,566.85 (ต่ำกว่างบชุดแนะนำ ฿1,711)",
+  y:["บ้านมีออนเซ็น (Airbnb · โฮสต์ Hana)","เช็คอิน 15:00 · ยกเลิกฟรีก่อน 19 ม.ค. · ตัดเงิน 11 ม.ค.",12823.19],
+  b:["บ้านญี่ปุ่น (Airbnb · โฮสต์ Asa)","เช็คอิน 15:00 · ยกเลิกฟรีก่อน 24 ม.ค. · ตัดเงิน 16 ม.ค.",26827.45],
+  f:["บ้านใต้สถานีฮากาตะ (Airbnb · 福の荘 Hiroshi)","เช็คอิน 16:00 · ยกเลิกฟรีก่อน 28 ธ.ค. · ตัดเงิน 20 ธ.ค.",15916.21]},
+ ryokan:{h:"Oyado Hiiragi + บ้าน 110 ม² + บ้านใหม่ 2026 รวม ฿37,084 · ไม่มีออนเซ็นในบ้าน",
+  y:["Oyado Hiiragi (Airbnb)","ซาวน่า + ห้องดูหนัง · 10 เตียง · จอด 4 คัน · ★4.79 (67)",7767],
+  b:["บ้าน 110 ม² ใกล้สถานีเบปปุ (Airbnb)","11 เตียง · ห้องน้ำ 2 · จอด 2 คัน · เดิน 2 นาทีถึงออนเซ็นสาธารณะ · ★4.93 (98)",16653],
+  f:["บ้านใหม่ 2026 4 ห้องนอน (Airbnb)","จอด 2 คัน · ห้องน้ำ 1.5 · ★5.0 (11)",12664]}};
+
+// ตั๋วจริงที่จองแล้ว (บาท) — กลุ่มพี่กิฟยังไม่มียอดจริง ใช้ค่าประมาณเท่าตั๋วนิว
+const NEW_RT=26214.86/2;          // Agoda ไป-กลับ ต่อคน (นิว เนย์) รวมกระเป๋า 20/25 กก.
+const GIFT_BAG=10209.87/3;        // กระเป๋า 20+25 กก. ต่อคน (พี่กิฟ เฮียนัท แม่)
+const GIFT_RT_NOBAG=(50053.15-10209.87)/4; // ตั๋ว+ภาษี หลังส่วนลด ต่อคน
+const GIFT_RT=GIFT_RT_NOBAG+GIFT_BAG;
+const NUK_OUT=30560/4;            // AirAsia ขาไป Value Pack Lite ต่อคน
+const TG_JPY=31870;               // ภาษี TG649 แลกไมล์ ต่อคน (เยน)
+const PEOPLE_LIST=[
+ {n:"เฮียนัท",h:"nat",kid:false,fl:GIFT_RT,note:"Agoda ไป-กลับ (จองแล้ว)"},
+ {n:"พี่กิฟ",h:"nat",kid:false,fl:GIFT_RT,note:"Agoda ไป-กลับ (จองแล้ว)"},
+ {n:"ไนซ์",h:"nat",kid:true,fl:GIFT_RT_NOBAG,note:"Agoda ไป-กลับ ไม่มีกระเป๋าโหลด (จองแล้ว)"},
+ {n:"เจ้นุก",h:"nuk",kid:false,fl:NUK_OUT,tg:true,note:"AirAsia ขาไป + TG649 แลกไมล์"},
+ {n:"พี่กุ้ง",h:"nuk",kid:false,fl:NUK_OUT,tg:true,note:"AirAsia ขาไป + TG649 แลกไมล์"},
+ {n:"โนเบล",h:"nuk",kid:true,fl:NUK_OUT,tg:true,note:"AirAsia ขาไป + TG649 แลกไมล์"},
+ {n:"โนเบิ้ล",h:"nuk",kid:true,fl:NUK_OUT,tg:true,note:"AirAsia ขาไป + TG649 แลกไมล์"},
+ {n:"นิว",h:"new",kid:false,fl:NEW_RT,note:"Agoda ไป-กลับ (จองแล้ว)"},
+ {n:"แม่",h:"pool",kid:false,fl:GIFT_RT,note:"Agoda ไป-กลับ กับกลุ่มพี่กิฟ (จองแล้ว)"},
+ {n:"เนย์",h:"pool",kid:false,fl:NEW_RT,note:"Agoda ไป-กลับ (จองแล้ว)"}
+];
+const HOUSES=[
+ {id:"nat",name:"บ้านเฮียนัท",who:"เฮียนัท พี่กิฟ ไนซ์"},
+ {id:"nuk",name:"บ้านเจ้นุก",who:"เจ้นุก พี่กุ้ง โนเบล โนเบิ้ล"},
+ {id:"new",name:"นิว",who:"นิว"}
+];
+function flightOf(p,rate){return p.fl+(p.tg?TG_JPY*rate:0);}
+
+const CATS=[
+ {id:"air",name:"ตั๋วเครื่องบิน",color:"var(--accent)"},
+ {id:"car",name:"รถเช่าและการเดินทางในญี่ปุ่น",color:"#5f8ac7"},
+ {id:"stay",name:"ที่พัก",color:"#9bb3e6"},
+ {id:"food",name:"อาหาร",color:"var(--yuzu)"},
+ {id:"fun",name:"ค่าเข้าสถานที่",color:"#e08a4f"},
+ {id:"prep",name:"เตรียมตัวก่อนไป",color:"#8a90a8"}
+];
+
+function items(){
+  const f=FOOD[state.food];
+  return [
+   // air (THB) — per-person split info in "pp"
+   {cat:"air",label:"นิว + เนย์ ไป-กลับ (Agoda)",note:"FD736 + FD737 · โหลด 20 กก. ขาไป / 25 กก. ขากลับ",thb:26214.86,tag:"จองแล้ว",tagY:true},
+   {cat:"air",label:"บ้านพี่กิฟ + แม่ ไป-กลับ (Agoda)",note:"ค่าโดยสาร+ภาษี 41,301.90 − ส่วนลด 1,458.64 + กระเป๋า 20/25 กก. 3 คน 10,209.87 · ไนซ์ไม่มีโหลด",thb:50053.15,tag:"จองแล้ว",tagY:true},
+   {cat:"air",label:"บ้านเจ้นุก ขาไป AirAsia 4 คน",note:"Value Pack Lite: โหลด 20 กก. × 4 + ที่นั่ง 32C–F",thb:30560,tag:"จองแล้ว",tagY:true},
+   {cat:"air",label:"บ้านเจ้นุก ขากลับ TG649 แลกไมล์ 4 คน",note:"ภาษี/ค่าธรรมเนียม ¥31,870 × 4 (ไม่รวมไมล์)",jpy:4*TG_JPY,tag:"จองแล้ว",tagY:true},
+   // car (JPY, shared)
+   {cat:"car",label:"Mitsubishi Delica D5 4WD 8 ที่นั่ง 2 คัน × 5 วัน (Klook · Relax car rental)",note:"฿13,652 ต่อคัน แพ็กเกจเพิ่มความคุ้มครองพลัส: ค่าเสียหายส่วนแรก ¥0 + NOC ¥0 · ยกเลิกฟรีก่อน 16 ม.ค. 2027",thb:2*13652,shared:true,tag:"จ่ายแล้ว 26 พ.ย.",tagY:true},
+   {cat:"car",label:"ค่าคืนรถก่อนเวลาทำการ (07:00)",note:"¥5,000 ต่อคัน จ่ายที่ร้าน",jpy:10000,shared:true},
+   {cat:"car",label:"ยางหิมะ",note:"¥5,500 ต่อคัน (บริการเสริมของร้าน)",jpy:11000,shared:true},
+   {cat:"car",label:"บัตร ETC",note:"¥2,500 ต่อคัน (เครื่องอ่านในรถฟรี)",jpy:5000,shared:true},
+   {cat:"car",label:"คนขับเสริม",note:"¥5,000 ต่อคน ต่อการเช่า · คิดคันละ 1 คน",jpy:10000,shared:true},
+   {cat:"car",label:"ค่าทางด่วน",note:"~¥10,000 ต่อคัน ตลอดทริป",jpy:20000,shared:true,tag:"ประมาณ"},
+   {cat:"car",label:"น้ำมันดีเซล",note:"~550 กม. ÷ 12 กม./ลิตร × ¥160 ≈ ¥7,400 ต่อคัน · คืนรถต้องเติมเต็มถัง",jpy:14800,shared:true,tag:"ประมาณ"},
+   {cat:"car",label:"ที่จอดรถ",note:"~¥5,000 ต่อคัน (โมจิโกะ ยูฟุอิน ดาไซฟุ LaLaport) · Airbnb ทั้ง 3 ที่จอดฟรี",jpy:10000,shared:true,tag:"ประมาณ"},
+   // stay
+   {cat:"stay",label:"โมจิโกะ 1 คืน (เรียวกังคุณคานาซากิ)",note:"พักฟรี · 23 ม.ค.",jpy:0,shared:true,tag:"ฟรี",tagY:true},
+   {cat:"stay",label:"ของฝากขอบคุณคุณคานาซากิ",note:"",jpy:15000,shared:true},
+   {cat:"stay",label:"ยูฟุอิน 1 คืน — "+BEPPU[state.beppu].y[0],note:"24 ม.ค. · "+BEPPU[state.beppu].y[1],thb:BEPPU[state.beppu].y[2],shared:true,tag:"จองแล้ว",tagY:true},
+   {cat:"stay",label:"เบปปุ 2 คืน — "+BEPPU[state.beppu].b[0],note:"25–27 ม.ค. · "+BEPPU[state.beppu].b[1],thb:BEPPU[state.beppu].b[2],shared:true,tag:"จองแล้ว",tagY:true},
+   {cat:"stay",label:"ฟุกุโอกะ 1 คืน — "+BEPPU[state.beppu].f[0],note:"27 ม.ค. · "+BEPPU[state.beppu].f[1],thb:BEPPU[state.beppu].f[2],shared:true,tag:"จองแล้ว",tagY:true},
+   // food
+   {cat:"food",label:"ผู้ใหญ่ 7 คน",note:"¥"+f.a.toLocaleString()+" ต่อวัน × 5.5 วัน",jpy:ADULTS*f.a*DAYS,adult:f.a*DAYS},
+   {cat:"food",label:"เด็ก 3 คน",note:"¥"+f.k.toLocaleString()+" ต่อวัน × 5.5 วัน",jpy:KIDS*f.k*DAYS,kid:f.k*DAYS},
+   // fun
+   {cat:"fun",label:"อควาเรียม Kaikyokan (ชิโมโนเซกิ)",note:"¥2,000 × 7 + ¥900 × 3",jpy:2000*7+900*3,adult:2000,kid:900},
+   {cat:"fun",label:"พิพิธภัณฑ์ไดโนเสาร์ คิตะคิวชู",note:"¥600 × 7 + ¥240 × 3",jpy:600*7+240*3,adult:600,kid:240},
+   {cat:"fun",label:"อควาเรียม Umitamago (โชว์วอลรัส)",note:"¥3,000 × 7 + ¥1,500 × 3",jpy:3000*7+1500*3,adult:3000,kid:1500},
+   {cat:"fun",label:"Kyushu African Safari",note:"¥2,600 × 7 + ¥1,500 × 3",jpy:2600*7+1500*3,adult:2600,kid:1500},
+   {cat:"fun",label:"Jungle Bus ให้อาหารสัตว์",note:"¥1,500 × 10 (ถ้าขับรถตัวเองเข้า ไม่ต้องซื้อ)",jpy:1500*10,adult:1500,kid:1500,tag:"เลือกได้"},
+   {cat:"fun",label:"บ่อน้ำพุร้อนนรก (บัตรรวม 7 แห่ง)",note:"¥2,200 × 7 + ¥900 × 3 · ถ้าไป Umi Jigoku แห่งเดียวถูกลงมาก",jpy:2200*7+900*3,adult:2200,kid:900},
+   {cat:"fun",label:"แช่ออนเซ็นสาธารณะ",note:"~¥1,000 ต่อคน",jpy:10000,adult:1000,kid:1000},
+   {cat:"fun",label:"ยูฟุอิน ทะเลสาบคินริน ดาไซฟุ โมจิโกะ",note:"เข้าฟรี",jpy:0,tag:"ฟรี",tagY:true},
+   // prep (THB)
+   {cat:"prep",label:"ประกันเดินทาง",note:"~700 บาท × 10 คน",thb:7000,adult:700,kid:700,thbPer:true},
+   {cat:"prep",label:"ใบขับขี่สากล",note:"505 บาท × คนขับ 4 คน",thb:2020,shared:true},
+   {cat:"prep",label:"eSIM อินเทอร์เน็ต",note:"~350 บาท × 6 เครื่อง",thb:2100,shared:true},
+   {cat:"prep",label:"เดินทางไป–กลับสนามบินในไทย",note:"แท็กซี่/รถตู้ ดอนเมืองตอนดึก + รับกลับ",thb:3000,shared:true}
+  ];
+}
+
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+function render(){
+  const rate=parseFloat(document.getElementById("rate").value)||0.217;
+  const cont=parseFloat(document.getElementById("cont").value);
+  const list=items();
+  const thbOf=it=>it.thb!=null?it.thb:it.jpy*rate;
+  let jpyTotal=0, sub=0, sharedTHB=0, adultTHB=0, kidTHB=0;
+  const byCat={};
+  list.forEach(it=>{const v=thbOf(it); sub+=v; byCat[it.cat]=(byCat[it.cat]||0)+v; if(it.jpy) jpyTotal+=it.jpy;
+    if(it.shared) sharedTHB+=v;
+    if(it.adult!=null) adultTHB+= it.thbPer?it.adult:it.adult*rate;
+    if(it.kid!=null) kidTHB+= it.thbPer?it.kid:it.kid*rate;});
+  const grand=sub*(1+cont);
+  document.getElementById("grand").innerHTML=fmt(grand)+" <small>บาท</small>";
+  document.getElementById("avg").textContent=fmt(grand/PEOPLE)+" ฿";
+  document.getElementById("jpyTotal").textContent="¥"+fmt(jpyTotal);
+  document.getElementById("jpyThb").textContent="≈ "+fmt(jpyTotal*rate)+" บาท ก่อนเผื่อฉุกเฉิน";
+  document.getElementById("beppuHint").textContent=BEPPU[state.beppu].h;
+  document.getElementById("foodHint").textContent=FOOD[state.food].h;
+  // bar
+  const bar=document.getElementById("bar"), lg=document.getElementById("legend");
+  bar.innerHTML="";lg.innerHTML="";
+  CATS.forEach(c=>{const v=byCat[c.id]||0; const s=document.createElement("span"); s.style.width=(v/sub*100)+"%"; s.style.background=c.color; bar.appendChild(s);
+    const l=document.createElement("span"); l.innerHTML='<i style="background:'+c.color+'"></i>'+c.name+' <span class="num">'+Math.round(v/sub*100)+'%</span>'; lg.appendChild(l);});
+  // per person and per household
+  const share=sharedTHB/PEOPLE, k=1+cont;
+  const people=PEOPLE_LIST.map(p=>{const fl=flightOf(p,rate), local=share+(p.kid?kidTHB:adultTHB); return {...p,fl,local,total:(fl+local)*k};});
+  const poolPeople=people.filter(p=>p.h==="pool");
+  const poolCost=poolPeople.reduce((s,p)=>s+p.total,0);
+  const poolFund=Math.max(0,parseFloat(document.getElementById("pool").value)||0);
+  const gap=Math.max(0,poolCost-poolFund), third=gap/3;
+  document.getElementById("poolHint").textContent="ค่าใช้จ่ายของแม่ เนย์ รวม ≈ "+fmt(poolCost)+" บาท · หักกองกลาง "+fmt(poolFund)+" · ขาดอีก "+fmt(gap)+" บาท หาร 3 = บ้านละ "+fmt(third)+" บาท";
+  document.getElementById("pp").innerHTML=HOUSES.map(h=>{
+    const own=people.filter(p=>p.h===h.id).reduce((s,p)=>s+p.total,0);
+    return '<div class="card"><div class="s">'+h.name+'</div><div class="v num">'+fmt(own+third)+' ฿</div><div class="s">'+h.who+'<br>ของบ้านเอง '+fmt(own)+' + ช่วยแม่ เนย์ '+fmt(third)+'</div></div>';}).join("");
+  const rowsP=people.map(p=>'<tr><td>'+p.n+(p.kid?'<span class="tag">เด็ก</span>':'')+'<span class="note">'+p.note+'</span></td>'+
+    '<td class="r num jpy">ตั๋ว '+fmt(p.fl)+'</td><td class="r num jpy">ค่าอื่น '+fmt(p.local)+'</td><td class="r num">'+fmt(p.total)+' ฿</td><td class="r"><span class="tag'+(p.h==="pool"?" y":"")+'">'+(p.h==="pool"?"กองกลาง":HOUSES.find(x=>x.id===p.h).name)+'</span></td></tr>').join("");
+  document.getElementById("people").innerHTML='<tbody>'+rowsP+'</tbody>';
+  // ledger
+  const led=document.getElementById("ledger"); led.innerHTML="";
+  CATS.forEach(c=>{
+    const rows=list.filter(i=>i.cat===c.id);
+    const tot=rows.reduce((s,i)=>s+thbOf(i),0);
+    const sec=document.createElement("div"); sec.className="cat";
+    sec.innerHTML='<div class="cat-head"><h2>'+c.name+'</h2><span class="t num">'+fmt(tot)+' ฿</span></div><div class="tbl"><table><tbody>'+
+      rows.map(i=>'<tr><td>'+i.label+(i.tag?'<span class="tag'+(i.tagY?' y':'')+'">'+i.tag+'</span>':'')+(i.note?'<span class="note">'+i.note+'</span>':'')+'</td>'+
+        '<td class="r num jpy">'+(i.jpy!=null?'¥'+fmt(i.jpy):'')+'</td><td class="r num">'+fmt(thbOf(i))+' ฿</td></tr>').join("")+
+      '</tbody></table></div>';
+    led.appendChild(sec);
+  });
+}
+document.querySelectorAll("[data-beppu]").forEach(b=>b.addEventListener("click",()=>{state.beppu=b.dataset.beppu;document.querySelectorAll("[data-beppu]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();}));
+document.querySelectorAll("[data-food]").forEach(b=>b.addEventListener("click",()=>{state.food=b.dataset.food;document.querySelectorAll("[data-food]").forEach(x=>x.setAttribute("aria-pressed",x===b));render();}));
+document.getElementById("rate").addEventListener("input",render);
+document.getElementById("cont").addEventListener("change",render);
+document.getElementById("pool").addEventListener("input",render);
+render();
+</script>
+<script>
+// ===== Settlement: actual prepaid items =====
+// payer: nat = บ้านเฮียนัท (พี่กิฟจ่าย), nuk = บ้านเจ้นุก, new = นิว, pool = กองกลางแม่ เนย์
+// split: "all" = หาร 10 คนเท่ากัน · หรือ object {ชื่อ: บาท} ระบุรายคน
+const MEMBERS={nat:["เฮียนัท","พี่กิฟ","ไนซ์"],nuk:["เจ้นุก","พี่กุ้ง","โนเบล","โนเบิ้ล"],new:["นิว"],pool:["แม่","เนย์"]};
+const ALL=Object.values(MEMBERS).flat();
+const PARTY={nat:"บ้านเฮียนัท (พี่กิฟ)",nuk:"บ้านเจ้นุก",new:"นิว",pool:"กองกลางแม่ เนย์"};
+const GIFT_ADULT=39843.28/4+10209.87/3, GIFT_KID=39843.28/4;
+const PAID=[
+ {d:"3 พ.ย.",payer:"new",item:"ตั๋วเครื่องบิน นิว + เนย์ ไป-กลับ (Agoda)",thb:26214.86,split:{"นิว":26214.86/2,"เนย์":26214.86/2}},
+ {d:"3 พ.ย.",payer:"nat",item:"ตั๋วเครื่องบิน เฮียนัท พี่กิฟ ไนซ์ แม่ ไป-กลับ (Agoda)",thb:50053.15,split:{"เฮียนัท":GIFT_ADULT,"พี่กิฟ":GIFT_ADULT,"แม่":GIFT_ADULT,"ไนซ์":GIFT_KID}},
+ {d:"3 พ.ย.",payer:"nuk",item:"ตั๋ว AirAsia ขาไป บ้านเจ้นุก 4 คน",thb:30560,split:{"เจ้นุก":7640,"พี่กุ้ง":7640,"โนเบล":7640,"โนเบิ้ล":7640}},
+ {d:"4 พ.ย.",payer:"nuk",item:"ภาษี TG649 แลกไมล์ บ้านเจ้นุก 4 คน (¥127,480)",jpy:127480,split:"nukOnly"},
+ {d:"25 พ.ย.",payer:"nat",item:"ที่พัก Airbnb ยูฟุอิน 1 คืน (ตัดเงิน 11 ม.ค.)",thb:12823.19,split:"all"},
+ {d:"25 พ.ย.",payer:"nat",item:"ที่พัก Airbnb เบปปุ 2 คืน (ตัดเงิน 16 ม.ค.)",thb:26827.45,split:"all"},
+ {d:"25 พ.ย.",payer:"nat",item:"ที่พัก Airbnb ฟุกุโอกะ 1 คืน (ตัดเงิน 20 ธ.ค.)",thb:15916.21,split:"all"},
+ {d:"26 พ.ย.",payer:"new",item:"รถเช่า Delica 2 คัน ค่าเช่าออนไลน์ (Klook)",thb:2*13652,split:"all"}
+];
+function settle(){
+  const rate=parseFloat(document.getElementById("rate").value)||0.217;
+  const fund=Math.max(0,parseFloat(document.getElementById("pool").value)||0);
+  const cost={};ALL.forEach(n=>cost[n]=0);
+  const paid={nat:0,nuk:0,new:0,pool:0};
+  PAID.forEach(it=>{const v=it.thb!=null?it.thb:it.jpy*rate; it.v=v; paid[it.payer]+=v;
+    if(it.split==="all") ALL.forEach(n=>cost[n]+=v/ALL.length);
+    else if(it.split==="nukOnly") MEMBERS.nuk.forEach(n=>cost[n]+=v/4);
+    else Object.entries(it.split).forEach(([n,a])=>cost[n]+=a);});
+  const owe={};["nat","nuk","new"].forEach(h=>owe[h]=MEMBERS[h].reduce((s,n)=>s+cost[n],0));
+  const poolCost=MEMBERS.pool.reduce((s,n)=>s+cost[n],0);
+  const poolPays=Math.min(poolCost,fund), gap=poolCost-poolPays;
+  ["nat","nuk","new"].forEach(h=>owe[h]+=gap/3); owe.pool=poolPays;
+  const net={};Object.keys(paid).forEach(k=>net[k]=paid[k]-owe[k]);
+  document.getElementById("paidTbl").innerHTML='<tbody>'+PAID.map(it=>'<tr><td>'+it.item+'<span class="note">'+it.d+' · จ่ายโดย '+PARTY[it.payer]+' · '+(it.split==="all"?"หาร 10 คน":it.split==="nukOnly"?"ของบ้านเจ้นุกเอง":"คิดตามจริงรายคน")+'</span></td><td class="r num">'+fmt(it.v)+' ฿</td></tr>').join('')+
+    '<tr><td><b>รวมที่จ่ายไปแล้ว</b></td><td class="r num"><b>'+fmt(PAID.reduce((s,i)=>s+i.v,0))+' ฿</b></td></tr></tbody>';
+  document.getElementById("netCards").innerHTML=["nat","nuk","new","pool"].map(k=>'<div class="card"><div class="s">'+PARTY[k]+'</div><div class="v num" style="color:'+(net[k]>=0.5?'#2f8a6a':net[k]<=-0.5?'#c8323c':'inherit')+'">'+(net[k]>=0.5?'ได้คืน ':net[k]<=-0.5?'ต้องจ่าย ':'')+fmt(Math.abs(net[k]))+' ฿</div><div class="s">จ่ายไปแล้ว '+fmt(paid[k])+' · ส่วนที่ต้องรับผิดชอบ '+fmt(owe[k])+'</div></div>').join('');
+  // greedy transfers
+  const cr=Object.entries(net).filter(([k,v])=>v>0.5).map(([k,v])=>[k,v]).sort((a,b)=>b[1]-a[1]);
+  const db=Object.entries(net).filter(([k,v])=>v<-0.5).map(([k,v])=>[k,-v]).sort((a,b)=>b[1]-a[1]);
+  const out=[];let i=0,j=0;while(i<db.length&&j<cr.length){const x=Math.min(db[i][1],cr[j][1]);out.push([db[i][0],cr[j][0],x]);db[i][1]-=x;cr[j][1]-=x;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++;}
+  document.getElementById("xfer").innerHTML=out.length?out.map(([a,b,x])=>'<div style="display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1"><b>'+PARTY[a]+'</b> → <b>'+PARTY[b]+'</b></span><span class="num" style="font-weight:600">'+fmt(x)+' ฿</span></div>').join(''):'ยังไม่มีใครต้องโอน';
+  document.getElementById("xferHint").textContent="ค่าใช้จ่ายของแม่ เนย์ ที่จ่ายไปแล้ว "+fmt(poolCost)+" ฿ · กองกลางรับไว้ "+fmt(poolPays)+" · ส่วนที่เกินกองกลาง "+fmt(gap)+" ฿ หาร 3 บ้าน · ภาษี TG คิดเป็นเงินบาทตามเรทด้านบน · ยอดนี้เปลี่ยนเมื่อมีคนจ่ายค่ารถ น้ำมัน หรือค่าใช้จ่ายในญี่ปุ่นเพิ่ม";
+}
+document.getElementById("rate").addEventListener("input",settle);
+document.getElementById("pool").addEventListener("input",settle);
+settle();
+</script>
+
+<script>
+// ===== Trip tabs, plan, stays =====
+const GM=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const ROUTE=(pts)=>{const o=pts[0],d=pts[pts.length-1],w=pts.slice(1,-1);return "https://www.google.com/maps/dir/?api=1&travelmode=driving&origin="+encodeURIComponent(o)+"&destination="+encodeURIComponent(d)+(w.length?"&waypoints="+encodeURIComponent(w.join("|")):"");};
+// stop: [time, label, mapQuery|null, note, kind]  kind: "drive" | "opt" | ""
+const PLAN=[
+ {id:"d0",tab:"ศ. 22",sub:"คืนออกเดินทาง",title:"คืนศุกร์ 22 ม.ค. — ออกจากดอนเมือง",meta:"ไฟลท์ออก 01:50 ของวันเสาร์ บนตั๋วเป็นวันที่ 23 JAN",stops:[
+  ["22:30","ถึงดอนเมือง อาคาร 1 (ระหว่างประเทศ)","Don Mueang International Airport Terminal 1","ก่อนไฟลท์ราว 3 ชม.",""],
+  ["22:45","โหลดกระเป๋า ผ่าน ตม.",null,"เคาน์เตอร์ AirAsia ปิด 00:50",""],
+  ["01:50","FD736 ออกเดินทาง",null,"บินราว 5 ชม. ญี่ปุ่นเร็วกว่าไทย 2 ชม.",""]],
+  tip:"กระเป๋าถือ: เสื้อกันหนาวตัวหนาทุกคน (เช้าที่ฟุกุโอกะ 3–8°C) ใบขับขี่ไทย + IDP ของนิวและเฮียนัท และบัตรเครดิตของคนขับหลัก"},
+ {id:"d1",tab:"ส. 23",sub:"โมจิโกะ",title:"วันที่ 1 · ส. 23 ม.ค. — ตลาด Karato, Kaikyokan, Mojiko Retro",meta:"ขับรวม ~1 ชม. 45 นาที · นอนเรียวกังคุณคานาซากิ",
+  route:["Fukuoka Airport International Terminal","唐戸市場","海響館","門司港レトロ","和布刈神社"],stops:[
+  ["08:55","ถึงสนามบินฟุกุโอกะ อาคารระหว่างประเทศ","Fukuoka Airport International Terminal","โทรเรียกรถร้าน Relax มารับไปร้าน",""],
+  ["10:00","รับรถ Delica 2 คัน","Relax Rent a Car Fukuoka Airport","เช็คยางหิมะ บัตร ETC ถ่ายรูปรอบรถ",""],
+  ["10:40","ขับไปชิโมโนเซกิ",null,"~85 กม. ราว 1 ชม. 30 นาที","drive"],
+  ["12:10","ซูชิตลาด Karato","唐戸市場","แผงซูชิวันเสาร์ 9:00–15:00 ลองซูชิปลาปักเป้า",""],
+  ["13:15","อควาเรียม Kaikyokan","海響館","เดินจากตลาด เปิด 9:30–17:30",""],
+  ["14:45","ข้ามไปฝั่งโมจิโกะ",null,"อุโมงค์หรือสะพาน Kanmon ~20 นาที","drive"],
+  ["15:05","Mojiko Retro + จุดชมวิวชั้น 31","門司港レトロ展望室","",""],
+  ["16:20","ศาลเจ้า Mekari ดูพระอาทิตย์ตกใต้สะพาน","和布刈神社","ไอเดียจากพี่กิฟ",""],
+  ["17:30","เช็คอินเรียวกังคุณคานาซากิ",null,"ขอที่อยู่และที่จอด 2 คันจากคุณคานาซากิ",""],
+  ["18:30","มื้อเย็น ยากิแกง","門司港 焼きカレー","",""],
+  ["20:00","Don Quijote Kokura Uomachi","ドン・キホーテ 小倉魚町店","~25 นาที เปิดถึงตี 3","opt"]],
+  tip:"ถ้า ตม. ช้า ตัดจุดชมวิวชั้น 31 ก่อน ตลาดกับอควาเรียมยังทันทั้งคู่"},
+ {id:"d2",tab:"อา. 24",sub:"ไปยูฟุอิน",title:"วันที่ 2 · อา. 24 ม.ค. — ไดโนเสาร์, Outlets, หอยนางรม แล้วไปยูฟุอิน",meta:"ขับรวม ~2 ชม. 45 นาที · นอน Airbnb ยูฟุอิน (มีออนเซ็น)",
+  route:["いのちのたび博物館","THE OUTLETS KITAKYUSHU","うみてらす豊前","湯の坪街道"],stops:[
+  ["08:00","อาหารเช้า เช็คเอาท์ ขอบคุณคุณคานาซากิ",null,"มอบของฝากจากไทย",""],
+  ["09:00","พิพิธภัณฑ์ไดโนเสาร์ Inochi no Tabi","いのちのたび博物館","ผู้ใหญ่ ¥600 เด็ก ¥240",""],
+  ["10:45","THE OUTLETS KITAKYUSHU","THE OUTLETS KITAKYUSHU","อยู่ติดกัน จอดฟรี",""],
+  ["13:00","ขับไป Buzen",null,"~1 ชม.","drive"],
+  ["14:00","ปิ้งหอยนางรม Umiterasu Buzen","うみてらす豊前","เข้าก่อน 15:00 วันหยุดจองไม่ได้",""],
+  ["15:15","ขับไปยูฟุอิน",null,"~1 ชม. 15 นาที ถึงก่อนมืด","drive"],
+  ["16:30","เดินถนน Yunotsubo","湯の坪街道","ร้านส่วนใหญ่ปิดราว 17:00",""],
+  ["17:30","เช็คอิน Airbnb ยูฟุอิน (โฮสต์ Hana)",null,"ที่อยู่เต็มส่งมาในแอป Airbnb 5 วันก่อนเข้าพัก · จอดได้ 3 คัน",""]],
+  tip:"ถ้าคิวหอยยาวเกินไป ข้ามไปกินกลางวันที่ยูฟุอินแทน"},
+ {id:"d3",tab:"จ. 25",sub:"ไปเบปปุ",title:"วันที่ 3 · จ. 25 ม.ค. — หมอก Kinrin, Floral Village, Umitamago",meta:"ขับรวม ~1 ชม. · นอน Airbnb เบปปุ 2 คืน",
+  route:["金鱗湖","湯布院フローラルビレッジ","湯の坪街道","大分マリーンパレス水族館 うみたまご"],stops:[
+  ["07:15","หมอกบนทะเลสาบ Kinrin","金鱗湖","ขับ ~5 นาที ใส่เสื้อหนา",""],
+  ["08:00","อาหารเช้า เช็คเอาท์",null,"เช็คเอาท์ 10:00",""],
+  ["09:30","Yufuin Floral Village","湯布院フローラルビレッジ","เข้าฟรี",""],
+  ["10:45","Yunotsubo ช้อปต่อ + มื้อกลางวัน","湯の坪街道","โคร็อกเก้ Kinsho โรลเค้ก B-speak",""],
+  ["12:15","ขับไป Umitamago",null,"~45 นาที","drive"],
+  ["13:00","อควาเรียม Umitamago โชว์วอลรัส","大分マリーンパレス水族館 うみたまご","ผู้ใหญ่ ¥3,000 เด็ก ¥1,500",""],
+  ["15:30","ภูเขาลิง Takasakiyama","高崎山自然動物園","ข้ามถนนไปได้เลย","opt"],
+  ["16:30","เช็คอิน Airbnb เบปปุ (โฮสต์ Asa)",null,"ย่านคันนาวะ · ที่อยู่และรหัสกล่องกุญแจในแอป Airbnb · จอดได้ 3 คัน",""],
+  ["ค่ำ","มื้อเย็น ไก่ทอด Toriten","別府 とり天","",""]]},
+ {id:"d4",tab:"อ. 26",sub:"ซาฟารี + บ่อนรก",title:"วันที่ 4 · อ. 26 ม.ค. — African Safari และบ่อนรก",meta:"ขับรวม ~1 ชม. · นอนเบปปุ",
+  route:["九州自然動物公園アフリカンサファリ","海地獄","鬼山地獄","血の池地獄"],stops:[
+  ["08:45","ขับไป Kyushu African Safari",null,"~30 นาที ทางเขา ระวังหิมะ","drive"],
+  ["09:30","Kyushu African Safari","九州自然動物公園アフリカンサファリ","ซื้อตั๋ว + จองรอบ Jungle Bus ทันที",""],
+  ["12:00","มื้อกลางวันในสวน",null,"",""],
+  ["13:45","Umi Jigoku บ่อสีฟ้าคราม","海地獄","พุดดิ้งนึ่งไอน้ำ แช่เท้า",""],
+  ["14:45","Oniishi Bozu / Kamado / Oniyama (จระเข้)","鬼山地獄","เดินต่อกันในย่านคานาวะ",""],
+  ["16:30","Chinoike บ่อสีแดง + Tatsumaki น้ำพุ","血の池地獄","~10 นาทีจากคานาวะ","opt"],
+  ["ค่ำ","อาหารนึ่งไอน้ำร้อน Jigoku Mushi Kobo","地獄蒸し工房 鉄輪","คนเยอะ ไปเร็วหน่อย",""]],
+  tip:"ซาฟารีหน้าหนาวปิดราว 15:00–15:30 ถ้าหิมะหนักให้สลับเอาบ่อนรกขึ้นก่อน"},
+ {id:"d5",tab:"พ. 27",sub:"ช้อป + ดาไซฟุ",title:"วันที่ 5 · พ. 27 ม.ค. — Tosu Outlets, Dazaifu, LaLaport",meta:"ขับรวม ~2 ชม. 30 นาที · นอน Airbnb ใต้สถานีฮากาตะ",
+  route:["鳥栖プレミアム・アウトレット","太宰府天満宮","ららぽーと福岡","博多駅南 福岡"],stops:[
+  ["07:45","เช็คเอาท์เบปปุ",null,"",""],
+  ["08:00","ขับไป Tosu",null,"~140 กม. ราว 1 ชม. 45 นาที","drive"],
+  ["10:00","Tosu Premium Outlets","鳥栖プレミアム・アウトレット","~170 ร้าน มื้อกลางวันที่ฟู้ดคอร์ท",""],
+  ["14:00","ศาลเจ้า Dazaifu Tenmangu + ถนน Sando","太宰府天満宮","ขนม Umegae-mochi สตาร์บัคส์ไม้สาน",""],
+  ["16:30","LaLaport Fukuoka · กันดั้มขนาดจริง","ららぽーと福岡","LOPIA ยูนิโคล่ มูจิ · ไฟกันดั้มหลัง 19:00",""],
+  ["20:15","เติมน้ำมันเต็มถังทั้ง 2 คัน",null,"หรือเติมเช้าวันกลับก่อนคืนรถ",""],
+  ["20:45","เช็คอิน Airbnb ฟุกุโอกะ (福の荘 Hiroshi)",null,"ใต้สถานีฮากาตะ · เช็คอินเอง 16:00 · จอดได้ 2 คัน · แพ็กกระเป๋า ชั่งน้ำหนัก",""]],
+  tip:"วันนี้แน่นที่สุด ถ้าเหนื่อยให้แบ่งคัน คันหนึ่งพาเด็กเข้าบ้านก่อน อีกคันช้อปต่อ"},
+ {id:"d6",tab:"พฤ. 28",sub:"บินกลับ",title:"วันที่ 6 · พฤ. 28 ม.ค. — คืนรถ 07:00 และบินกลับ",meta:"ทุกคนออกพร้อมกัน เคาน์เตอร์ AirAsia ปิด 09:00",
+  route:["博多駅南 福岡","Relax Rent a Car Fukuoka Airport","Fukuoka Airport International Terminal"],stops:[
+  ["06:00","ตื่น อาหารเช้าง่ายๆ เช็คของในรถ",null,"ดูใต้เบาะ ช่องประตู ที่ชาร์จ",""],
+  ["06:30","ออกจากบ้าน แวะเติมน้ำมันเต็มถัง",null,"เก็บใบเสร็จปั๊ม",""],
+  ["07:00","คืนรถ 2 คัน คืนบัตร ETC","Relax Rent a Car Fukuoka Airport","ค่าทางด่วนจ่ายตอนคืนรถ",""],
+  ["07:20","รถรับส่งไปอาคารระหว่างประเทศ","Fukuoka Airport International Terminal","",""],
+  ["07:45","ตรวจของคืนภาษีที่ตู้ศุลกากร ก่อนโหลดกระเป๋า",null,"โหลดไปแล้วดึงกลับไม่ได้",""],
+  ["08:15","เช็คอิน AirAsia (6 คน) และ TG (4 คน)",null,"แยกเคาน์เตอร์",""],
+  ["10:00","FD737 → ดอนเมือง 14:00",null,"บ้านเฮียนัท + นิว เนย์ แม่",""],
+  ["11:40","TG649 → สุวรรณภูมิ 15:40",null,"บ้านเจ้นุก",""]],
+  tip:"คืนภาษีแบบใหม่: ร้านเก็บภาษี 10% ก่อน แล้วคืนหลังศุลกากรตรวจที่สนามบิน ต้องเก็บของครบไม่แกะ แยกของคืนภาษีไว้ใบเดียวต่อบ้าน"}
+];
+const STAYS=[
+ ["ส. 23","เรียวกังคุณคานาซากิ · โมจิโกะ","พักฟรี 1 คืน · ขอที่อยู่และที่จอด 2 คัน",null],
+ ["อา. 24","Airbnb ยูฟุอิน · Kawamoto Villa · โฮสต์ Hana","ใกล้วัดโคเซ็นอิน เดิน 12 นาทีถึงสถานียูฟุอิน · จอดฟรี 3 คัน · 3 ห้องนอน 9 เตียง · มีเตาบาร์บีคิว · ฝากกระเป๋าได้ตั้งแต่ 11:00 · เช็คเอาท์ 10:00 · ฿12,823 · ตัดเงิน 11 ม.ค. · ยกเลิกฟรีถึง 19 ม.ค.","由布院 興禅院","https://www.airbnb.com/rooms/50332684"],
+ ["จ. 25–อ. 26","Airbnb เบปปุ 2 คืน · บ้านมีออนเซ็น · โฮสต์ Asa","ย่านคันนาวะ ใกล้บ่อนรก · จอดฟรี 3 คัน · 3 ห้องนอน 7 เตียง ห้องน้ำ 1 · กุญแจในกล่องหน้าบ้าน · เช็คอิน 15:00 · เช็คเอาท์ 10:00 · ฿26,827 · ตัดเงิน 16 ม.ค. · ยกเลิกฟรีถึง 24 ม.ค.","鉄輪温泉 別府","https://www.airbnb.com/rooms/1644212236149730539"],
+ ["พ. 27","Airbnb ฟุกุโอกะ · 福の荘 博多駅南 1号館 · โฮสต์ Hiroshi","ย่านพักอาศัยใต้สถานีฮากาตะ ขับ 5 นาทีถึงสถานี · จอดฟรี 2 คัน · 4 ห้องนอน 8 เตียง · เช็คอินเอง 16:00 · เช็คเอาท์ 10:00 · ฿15,916 · ตัดเงิน 20 ธ.ค. · ยกเลิกฟรีถึง 28 ธ.ค.","博多駅南 福岡","https://www.airbnb.com/rooms/1662201881170277416"]
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let curDay="d1";
+function renderPlan(){
+  const pick=document.getElementById("daypick");
+  pick.innerHTML=PLAN.map(d=>'<button type="button" data-day="'+d.id+'" aria-pressed="'+(d.id===curDay)+'">'+d.tab+'<small>'+d.sub+'</small></button>').join("");
+  const d=PLAN.find(x=>x.id===curDay);
+  document.getElementById("days").innerHTML='<article class="day"><div class="dayhead"><div><h2>'+esc(d.title)+'</h2><div class="meta">'+esc(d.meta)+'</div></div>'+
+   (d.route?'<a class="btn" href="'+ROUTE(d.route)+'" target="_blank" rel="noopener">เส้นทางทั้งวันใน Google Maps ↗</a>':'')+'</div>'+
+   '<ol class="tl">'+d.stops.map(s=>'<li class="'+s[4]+'"><span class="tm">'+esc(s[0])+'</span><span class="what">'+
+     (s[2]?'<a href="'+GM(s[2])+'" target="_blank" rel="noopener">'+esc(s[1])+'</a>':'<b>'+esc(s[1])+'</b>')+
+     (s[3]?'<span class="n">'+esc(s[3])+'</span>':'')+'</span></li>').join("")+'</ol>'+
+   (d.tip?'<div class="tip">'+esc(d.tip)+'</div>':'')+'</article>';
+  pick.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{curDay=b.dataset.day;try{localStorage.setItem("kyushu-day",curDay)}catch(e){}renderPlan();}));
+}
+function renderStays(){
+  document.getElementById("stays").innerHTML=STAYS.map(s=>'<div class="card-p stay"><span class="when">'+esc(s[0])+'</span><span><b>'+esc(s[1])+'</b><span class="s" style="display:block">'+esc(s[2])+'</span></span>'+
+   (s[3]?'<span class="links">'+(s[4]?'<a class="maplink" href="'+s[4]+'" target="_blank" rel="noopener">หน้า Airbnb ↗</a>':'')+'<a class="maplink" href="'+GM(s[3])+'" target="_blank" rel="noopener">ย่านใน Maps ↗</a></span>':'<span></span>')+'</div>').join("");
+}
+const TABS=["overview","plan","flights","cars","stay","budget","todo"];
+function showTab(){
+  let t=(location.hash||"").replace("#","");
+  if(!TABS.includes(t)) t="overview";
+  document.querySelectorAll(".tab").forEach(s=>s.hidden=s.dataset.tab!==t);
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.t===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  const act=document.querySelector('.tabs a[data-t="'+t+'"]'); if(act&&act.scrollIntoView) act.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function countdown(){
+  const dep=new Date("2027-01-22T22:30:00+07:00").getTime();
+  const days=Math.ceil((dep-Date.now())/86400000);
+  document.getElementById("cd").textContent=days>0?days+" วัน":(days>-7?"เดินทางแล้ว":"จบทริปแล้ว");
+}
+try{const d=localStorage.getItem("kyushu-day"); if(d&&PLAN.some(x=>x.id===d)) curDay=d;}catch(e){}
+renderPlan(); renderStays(); countdown(); showTab();
+window.addEventListener("hashchange",showTab);
+</script>
+
+</body>
+</html>
