@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ทริปเหนือ Atto 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical co-driver, calm, glanceable while parked at a charger
+   IDEA: a highway route card + the car's battery gauge, one day at a time
+   PICTURE: the day's battery sawtooth along the km of road, charges as jumps
+   COLOUR and TYPE: Thai highway-sign green field, white cards, signal yellow for charging, red for low; Anuphan + IBM Plex Sans Thai
+   LAYOUT: day tabs, battery chart band, plan switches, then the stop list with nav buttons; places + chargers below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f2,#0f1512);--card:light-dark(#fff,#18211c);--ink:light-dark(#122019,#e6ede8);--mut:light-dark(#5b6b62,#94a59b);
+--line:light-dark(#dbe2dd,#2a3830);--sign:light-dark(#0d6b45,#0f5a3b);--sign2:light-dark(#0a5537,#0b4630);--ok:light-dark(#1b8a54,#4cc489);
+--low:light-dark(#c8322b,#ff7a6e);--chg:light-dark(#f2b705,#f2c230);--chgbg:light-dark(#fff6d6,#2e2a14);--blue:light-dark(#1f5fbf,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;margin:0;text-wrap:balance}
+a{color:inherit}
+.top{background:var(--sign);color:#fff;padding:22px max(4vw,16px) 0}
+.top h1{font-size:clamp(26px,5vw,40px);line-height:1.1}
+.sub{opacity:.85;margin:6px 0 14px;font-size:15px}
+.set{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;align-items:center;padding-bottom:14px}
+.set label{display:flex;gap:6px;align-items:center}
+.set input{width:68px;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:0;text-align:right}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+.tab{flex:none;background:var(--sign2);color:#d8efe2;border:0;border-radius:10px 10px 0 0;padding:10px 14px;font:600 15px "IBM Plex Sans Thai";cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.wrap{max-width:1000px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:end;margin-bottom:10px}
+.dayhead h2{font-size:clamp(22px,4vw,30px);line-height:1.15}
+.kpi{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.kpi b{color:var(--ink);font-size:18px;white-space:nowrap}
+.fig{position:relative;height:230px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0 14px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "IBM Plex Sans Thai";text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,.tab:focus-visible,.seg button:focus-visible,input:focus-visible{outline:3px solid var(--chg);outline-offset:2px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.plan h3{font-size:16px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 200px;min-height:48px;text-align:left;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:15px "IBM Plex Sans Thai";cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--sign);background:color-mix(in srgb,var(--sign) 12%,transparent)}
+.seg small{display:block;color:var(--mut);font-size:13px}
+.advice{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;background:var(--chgbg)}
+.advice.bad{background:color-mix(in srgb,var(--low) 16%,transparent)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.it{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.it.charge{background:var(--chgbg);border-color:color-mix(in srgb,var(--chg) 50%,var(--line))}
+.tm{font:700 15px Anuphan;white-space:nowrap}.tm small{display:block;font:400 13px "IBM Plex Sans Thai";color:var(--mut);white-space:normal}
+.it h4{margin:0 0 4px;font:600 16px/1.4 "IBM Plex Sans Thai"}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.meta b{color:var(--ink)}
+.bat{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:14px}
+.bar{flex:1;height:10px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+.pct{font:700 15px Anuphan;white-space:nowrap}.pct.low{color:var(--low)}.pct.ok{color:var(--ok)}
+.real{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);flex-wrap:wrap}
+.real input{width:64px;font:inherit;font-size:16px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
+.note{font-size:14px;margin:6px 0 0;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sec{margin-top:30px}.sec>h3{font-size:20px;margin-bottom:10px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:8px}
+.pc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pc input{width:22px;height:22px;accent-color:var(--sign)}
+.pc .n{font-weight:600;font-size:15px;line-height:1.35}.pc .d{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--line);margin-right:4px}
+.role{font-weight:600}.role.main{color:var(--ok)}.role.cut{color:var(--low)}
+.foot{font-size:13px;color:var(--mut);margin-top:26px}
+@media(max-width:600px){.it{grid-template-columns:1fr;gap:4px}.tm{display:flex;gap:8px;align-items:baseline}.fig{height:200px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s,left .4s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>ทริปเหนือก่อนปีใหม่ · BYD Atto 3</h1>
+  <p class="sub">25–29 ธ.ค. 2026 · กทม. → สุโขทัย → แม่ปิง → ลำพูน → อุตรดิตถ์ → พิษณุโลก → กทม.</p>
+  <div class="set">
+    <label>วิ่งได้จริงเมื่อแบต 100% <input id="range" type="number" inputmode="numeric" value="300"> กม.</label>
+    <label>แบตตอนถึงไม่ต่ำกว่า <input id="minp" type="number" inputmode="numeric" value="25"> %</label>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+{
+const HOME="Bangkok",NS="FFQQ+42V Nakhon Sawan",PSL="Q6V5+WV5 Phitsanulok",SSN="Si Satchanalai Historical Park",H1="Swankaburi Boutique Hotel Sawankhalok",
+TH="PT Gas Station Thoen3",KL="น้ำตกก้อหลวง อุทยานแห่งชาติแม่ปิง",KK="แพแก่งก้อ แอ๋ว + ยันต์",HOT="5JF6+29 Hang Dong, Hot District, Chiang Mai",CT="CMPQ+942 Chom Thong Chiang Mai",
+LP="Wat Phra That Hariphunchai Lamphun",ONS="Waree Onsen Sri Buaban Lamphun",LPC="H2CW+94F Lamphun",TK="กาดทุ่งเกวียน ลำปาง",UT="H4WG+FWJ Uttaradit",
+KW="ภูแก่งว่าว วังทอง พิษณุโลก",ZEN="The Zense Boutique Hotel Phitsanulok",IB="ปตท. อินทร์บุรี น้ำมัน+EV";
+// kind: d=drive c=charge s=stop. rate: min per % (dc fast default, slow=PEA Hot 26kW, ac=overnight)
+const DAYS=[
+{id:"d1",tab:"25 ธ.ค.",title:"วันที่ 1 · ศุกร์ 25 ธ.ค.",route:"กทม. → นครสวรรค์ → พิษณุโลก → ศรีสัชนาลัย → สวรรคโลก",start:100,items:[
+{k:"d",id:"1a",t:"06:00–09:15",h:"บ้าน กทม. → EV Station PluZ นครสวรรค์",o:HOME,to:NS,km:237,dr:"3 ชม. 6 นาที",f:1,s:"นครสวรรค์",n:"ต้องออก 06:00 ไม่งั้นถึงอุทยานหลัง 17:00 ถ้าผ่านอินทร์บุรีแล้วแบตต่ำกว่า 50% แวะ ปตท.อินทร์บุรี"},
+{k:"c",t:"09:15–10:25",h:"ชาร์จ + มื้อเช้า",tg:100,at:NS,n:"นายตี๋ลูกชิ้นปลากราย / นายซุ้ยต้มเลือดหมู / ขนมครกยายต้อย"},
+{k:"d",id:"1b",t:"10:25–12:40",h:"นครสวรรค์ → PTT Charging Station ท่าทอง",o:NS,to:PSL,km:135,dr:"2 ชม. 14 นาที",f:1,s:"ท่าทอง",n:"อยู่บนเส้นทางไปศรีสัชนาลัยอยู่แล้ว ไม่ต้องอ้อม"},
+{k:"c",t:"12:40–13:30",h:"ชาร์จ + มื้อเที่ยงที่พิษณุโลก",tg:100,at:PSL,n:"จุดนี้ต้องแวะ ไม่งั้นแบตไม่พอไปเถินเช้าวันที่ 26"},
+{k:"d",id:"1c",t:"13:30–15:10",h:"พิษณุโลก → อุทยานประวัติศาสตร์ศรีสัชนาลัย",o:PSL,to:SSN,km:103,dr:"1 ชม. 38 นาที",f:1,s:"ศรีสัชนาลัย"},
+{k:"s",t:"15:10–17:00",h:"ปั่นจักรยานเที่ยวเมืองเก่าศรีสัชนาลัย",at:SSN,n:"เปิด 08:00–17:00 ค่าเข้า 20 บาท บ้านชมปรางค์/พิพิธภัณฑ์ชุมชนปิด 16:30 ให้ไปก่อน"},
+{k:"d",id:"1d",t:"17:00–17:25",h:"อุทยาน → โรงแรมสวรรคบุรี บูติก",o:SSN,to:H1,km:21,dr:"22 นาที",f:1,s:"โรงแรม",n:"คืนนี้ไม่ต้องชาร์จ ถ้าเลือกเอนกาย บูทีค ต้องเช็กที่ตั้งก่อน"},
+{k:"s",t:"18:30",h:"มื้อเย็นคริสต์มาส",n:"Yuu eatery bar / FB Beef / ลาภรสสรรเสริญ / สะพานหยก / หมีข้าวพันผัก"},
+{k:"c",nt:"n1",t:"ค้างคืน",h:"เสียบสายชาร์จพกพาที่โรงแรมสวรรคบุรี",tg:100,rate:"granny",at:H1,n:"ใน อ.สวรรคโลกไม่มีสถานีชาร์จ ที่ใกล้สุดอยู่ตัวเมืองสุโขทัย ~35 กม. ย้อนทางและปิด 20:00 ต้องโทรถามโรงแรมว่ามีปลั๊กใกล้ที่จอด · เช้าวันที่ 26 ยังต้องชาร์จที่เถิน แต่สั้นลงมาก"}]},
+{id:"d2",tab:"26 ธ.ค.",title:"วันที่ 2 · เสาร์ 26 ธ.ค.",route:"สวรรคโลก → เถิน → น้ำตกก้อหลวง → แก่งก้อ → ชาร์จ → ลำพูน",items:[
+{k:"d",id:"2a",t:"08:00–09:15",h:"สวรรคโลก → ปั๊ม PT เถิน 3 (EleXA)",o:H1,to:TH,km:79,dr:"1 ชม. 14 นาที",f:1,s:"เถิน"},
+{k:"c",t:"09:15–10:15",h:"ชาร์จที่เถินให้เต็ม + กาแฟพันธุ์ไทย",tg:100,at:TH,n:"ต้องเต็ม 100% จากเถินไม่มีที่ชาร์จจนถึงฮอด/จอมทอง จองคิวในแอป EleXA ไว้ก่อน"},
+{k:"d",id:"2b",t:"10:15–12:00",h:"เถิน → น้ำตกก้อหลวง (ทาง 1087)",o:TH,to:KL,km:88,dr:"1 ชม. 42 นาที",f:1.15,s:"ก้อหลวง",n:"Google เตือนว่ามีช่วงถนนจำกัดการใช้งาน โทรถามอุทยานแม่ปิงก่อน อีกเส้นผ่าน อบต.3048 ระยะ 85 กม. 1 ชม. 49 นาที"},
+{k:"s",t:"12:00–12:45",h:"เที่ยวน้ำตกก้อหลวง",at:KL,n:"น้ำตกเปิด 08:30"},
+{k:"d",id:"2c",t:"12:45–13:05",h:"น้ำตกก้อหลวง → แก่งก้อ (แพแอ๋ว + ยันต์)",o:KL,to:KK,km:13,dr:"21 นาที",f:1.15,s:"แก่งก้อ"},
+{k:"s",t:"13:05–15:00",h:"มื้อเที่ยงที่แพ + ล่องเรือชมวัดจมน้ำ",at:KK,n:"ต้องจองเรือล่วงหน้า แพปิด 17:00 ถ้าแพอนุญาต เสียบสายชาร์จพกพา ~2 ชม. ได้เพิ่มราว 8–9%"},
+{k:"d",id:"kk",p:"A",t:"15:00–17:00",h:"แก่งก้อ → PEA VOLTA ฮอด (ทาง 1103)",o:KK,to:HOT,km:104,dr:"1 ชม. 57 นาที",f:1.1,s:"ฮอด",n:"ไม่มีที่ชาร์จระหว่างทาง ช่วงนี้กินแบตราว 38%"},
+{k:"c",p:"A",t:"17:00–18:00",h:"ชาร์จ PEA VOLTA ฮอด (CCS2 26 kW หัวเดียว)",tg:65,rate:"slow",at:HOT,n:"ชาร์จถึง ~65% พอ หัวเดียว ถ้าไม่ว่าง/เสีย วิ่งต่อจอมทองอีก ~30 กม. (ใช้แบต ~10%)"},
+{k:"d",id:"2a2",p:"A",t:"18:00–19:25",h:"ฮอด → ตัวเมืองลำพูน",o:HOT,to:LP,km:75,dr:"1 ชม. 23 นาที",f:1,s:"ลำพูน",n:"ทาง 108 + 1156"},
+{k:"d",id:"kk",p:"B",t:"15:00–17:15",h:"แก่งก้อ → PTT EV Station PluZ จอมทอง",o:KK,to:CT,km:137,dr:"2 ชม. 14 นาที",f:1.1,s:"จอมทอง",n:"ช่วงนี้กินแบตราว 50% จุดเช็ค: ผ่านฮอด (กม.ที่ 104) แบตต้องเหลือ ≥25% ถ้าต่ำกว่าให้แวะ PEA VOLTA ฮอดเลย สำรองในจอมทอง: Altervim โลตัสจอมทอง"},
+{k:"c",p:"B",t:"17:15–18:25",h:"ชาร์จ PTT EV Station PluZ จอมทอง",tg:100,at:CT,n:"เช็คในแอป PTT EV ก่อนวันเดินทางว่าหัว CCS2 ใช้งานได้"},
+{k:"d",id:"2b2",p:"B",t:"18:25–19:15",h:"จอมทอง → ตัวเมืองลำพูน",o:CT,to:LP,km:45,dr:"49 นาที",f:1,s:"ลำพูน"},
+{k:"s",t:"19:30",h:"เช็คอิน + มื้อเย็น",n:"เดอะกรีนฟอร์เรสท์ / เติ๋น / อะนะตะการ์เดนชิล · ที่พัก: อยู่ยอง / ศิริโฮเทล / The Srithong ถามเรื่องปลั๊กชาร์จด้วย"},
+{k:"c",nt:"n2",t:"ค้างคืน",h:"ชาร์จให้เต็มคืนแรกที่ลำพูน",tg:100,rate:"ac",at:"H2CV+3G6 Lamphun",n:"เรียงจากดีสุด: 1) ที่พักมีที่ชาร์จ/ให้เสียบปลั๊ก 2) ชาร์จเร็ว PTT PluZ บิ๊กซีลำพูน ~1 ชม. ระหว่างกินข้าว 3) ทิ้งรถชาร์จ AC ที่ ReverSharger ริมซุปเปอร์ไฮเวย์ แล้วนั่ง Grab เข้าเมือง ~4 กม. (เช็กค่าจอดแช่ในแอปก่อน)"}]},
+{id:"d3",tab:"27 ธ.ค.",title:"วันที่ 3 · อาทิตย์ 27 ธ.ค.",route:"เที่ยวในเมืองลำพูน + ออนเซ็นศรีบัวบาน",items:[
+{k:"s",t:"09:30–11:30",h:"ประตูท่านาง + พิพิธภัณฑสถานแห่งชาติหริภุญไชย",at:"พิพิธภัณฑสถานแห่งชาติ หริภุญไชย ลำพูน",n:"พิพิธภัณฑ์เปิดพุธ–อาทิตย์ 09:00–16:00"},
+{k:"d",id:"3a",t:"09:30–16:00",h:"วิ่งในเมืองลำพูน (คาเฟ่ ผ้าไหม มุมตึก ฯลฯ ตามที่เลือก)",km:15,dr:"-",f:1,s:"ในเมือง",n:"ประมาณ 15 กม. รวมทุกจุด"},
+{k:"d",id:"3b",t:"16:15–16:35",h:"ตัวเมือง → วารีออนเซ็น แอท ศรีบัวบาน",o:LP,to:ONS,km:19,dr:"~20 นาที",f:1,s:"ออนเซ็น",n:"หน้าเคาน์เตอร์เปิดถึง 18:00 โทรถามว่ารับแช่แบบไม่พักหรือไม่"},
+{k:"d",id:"3c",t:"18:00–18:25",h:"ออนเซ็น → PTT EV Station PluZ ลำพูน",o:ONS,to:LPC,km:20,dr:"~25 นาที",f:1,s:"PluZ ลำพูน"},
+{k:"c",un:"n3",t:"18:25",h:"ชาร์จให้เต็มก่อนวันกลับ",tg:100,at:LPC,n:"ถ้าเปิดชาร์จข้ามคืนคืนนี้ ข้ามจุดนี้ได้"},
+{k:"s",t:"19:30",h:"มื้อค่ำ",n:"ลายไม้คาเฟ่ / อมรา255 / PLU บ้านพลู (ต้องจอง)"},
+{k:"c",nt:"n3",t:"ค้างคืน",h:"ชาร์จให้เต็มคืนที่สองที่ลำพูน",tg:100,rate:"ac",at:"H2CV+3G6 Lamphun",n:"ยังต้องชาร์จคืนนี้ เพราะพรุ่งนี้ลำพูน → อุตรดิตถ์ 213 กม. กินแบต ~75% · ได้เวลาคืนมาราว 1 ชม. ไม่ต้องแวะชาร์จหลังออนเซ็น"}]},
+{id:"d4",tab:"28 ธ.ค.",title:"วันที่ 4 · จันทร์ 28 ธ.ค.",route:"ลำพูน → กาดทุ่งเกวียน → อุตรดิตถ์ → พิษณุโลก",items:[
+{k:"d",id:"4a",t:"08:30–09:15",h:"ลำพูน → กาดทุ่งเกวียน",o:LP,to:TK,km:49,dr:"44 นาที",f:1.05,s:"ทุ่งเกวียน",n:"เปิดทุกวัน 08:00–17:00 เช็คเอาท์ 08:30"},
+{k:"s",t:"09:15–10:00",h:"ช้อปของฝาก",at:"กาดทุ่งเกวียน ห้างฉัตร ลำปาง"},
+{k:"d",id:"4b",t:"10:00–12:15",h:"กาดทุ่งเกวียน → PTT Charging Station ป่าเซ่า อุตรดิตถ์",o:TK,to:UT,km:164,dr:"2 ชม. 11 นาที",f:1.05,s:"อุตรดิตถ์"},
+{k:"c",t:"12:15–13:20",h:"ชาร์จ + มื้อเที่ยงข้าวพันผัก (indy / ป้าสอง)",tg:100,at:UT,n:"สำรองใกล้กัน: EleXA อุตรดิตถ์ / ReverSharger 4 หัว"},
+{k:"d",id:"4c",p:"A",t:"13:20–15:20",h:"อุตรดิตถ์ → ภูแก่งว่าว (วังทอง)",o:UT,to:KW,km:108,dr:"1 ชม. 57 นาที",f:1.05,s:"ภูแก่งว่าว",n:"ยังไม่ได้เช็กเวลาปิดของภูแก่งว่าว"},
+{k:"s",p:"A",t:"15:20–16:00",h:"เที่ยวภูแก่งว่าว",at:KW},
+{k:"d",id:"4d",p:"A",t:"16:00–17:35",h:"ภูแก่งว่าว → The Zense (พิษณุโลก)",o:KW,to:ZEN,km:86,dr:"1 ชม. 33 นาที",f:1.05,s:"The Zense"},
+{k:"d",id:"4e",p:"B",t:"13:20–14:50",h:"อุตรดิตถ์ → The Zense (พิษณุโลก)",o:UT,to:ZEN,km:110,dr:"1 ชม. 30 นาที",f:1,s:"The Zense"},
+{k:"s",t:"17:00–",h:"เที่ยวเย็นพิษณุโลก",n:"สวนชมน่าน / ไนท์บาซาร์ / Beef House / Made For Mouth / Gé Bar"},
+{k:"c",t:"ค้างคืน",h:"ชาร์จข้ามคืนที่ The Zense (AC 22 kW 2 หัว)",tg:100,rate:"ac",at:ZEN,n:"ถ้าพัก Ezzen (ยังไม่รู้ว่ามีที่ชาร์จ) ไปชาร์จ PTT ท่าทองก่อนนอน · ภูหินร่องกล้า/โครงการพัฒนาป่าไม้ไปไม่ทันในทริปนี้"}]},
+{id:"d5",tab:"29 ธ.ค.",title:"วันที่ 5 · อังคาร 29 ธ.ค.",route:"พิษณุโลก → นครสวรรค์ → อินทร์บุรี → กทม.",items:[
+{k:"s",t:"09:00–10:00",h:"มื้อเช้าบ้านก๋ง ตลาดใต้",at:"บ้านก๋ง ตลาดใต้ พิษณุโลก",n:"ออกไม่เกิน 10:00 จะถึงนครสวรรค์ราวเที่ยง"},
+{k:"d",id:"5a",t:"10:00–12:15",h:"พิษณุโลก → EV Station PluZ นครสวรรค์",o:ZEN,to:NS,km:132,dr:"2 ชม. 9 นาที",f:1,s:"นครสวรรค์"},
+{k:"c",t:"12:15–13:30",h:"ชาร์จ + มื้อเที่ยง (นายตี๋ / เมขลา / พาสาน)",tg:100,at:NS},
+{k:"d",id:"5b",t:"13:30–14:50",h:"นครสวรรค์ → PTT อินทร์บุรี (น้ำมัน+EV)",o:NS,to:IB,km:90,dr:"1 ชม. 18 นาที",f:1,s:"อินทร์บุรี"},
+{k:"c",t:"14:50–15:30",h:"สมถะ-สถาน + ชาร์จ (ต้องชาร์จ)",tg:100,at:IB,n:"นครสวรรค์ → กทม. 253 กม. ต้องชาร์จจุดนี้ ห้ามใช้ PEA VOLTA น้ำตาล (ไม่มี CCS2) โทรเช็กว่าสมถะ-สถานเปิด"},
+{k:"d",id:"5c",t:"15:30–17:50",h:"อินทร์บุรี → กทม. (บ้าน)",o:IB,to:HOME,km:163,dr:"2 ชม. 19 นาที",f:1,s:"บ้าน",n:"ถ้ารถติดหนักและแบตต่ำกว่า 30% แวะ EV Station PluZ บิ๊กซี บ้านกรด"}]}];
+const PLANQ={d2:{q:"ชาร์จช่วงบ่ายจากแก่งก้อ",A:["ก · PEA VOLTA ฮอด","104 กม. ชาร์จถึง 65% แล้วไปลำพูน 75 กม."],B:["ข · PTT PluZ จอมทอง","137 กม. ชาร์จเต็ม แล้วไปลำพูน 45 กม."]},
+d4:{q:"ช่วงบ่ายหลังอุตรดิตถ์",A:["ก · แวะภูแก่งว่าว","108 + 86 กม. ถึงพิษณุโลก ~17:35"],B:["ข · ตรงเข้าพิษณุโลก","110 กม. ถึง ~14:50"]}};
+const PLACES=[["25 ธ.ค.","ร้านอาหาร","ร้านนายตี๋ ลูกชิ้นปลากรายสามรส","นายตี๋ ลูกชิ้นปลากราย นครสวรรค์"],["25 ธ.ค.","ร้านอาหาร","นายซุ้ยต้มเลือดหมู","นายซุ้ย ต้มเลือดหมู นครสวรรค์"],["25 ธ.ค.","ของกิน","ขนมครกยายต้อย","ขนมครกยายต้อย นครสวรรค์"],["25 ธ.ค.","ที่เที่ยว","อุทยานประวัติศาสตร์ศรีสัชนาลัย","อุทยานประวัติศาสตร์ศรีสัชนาลัย","เปิด 08:00–17:00 ค่าเข้า 20 บาท"],["25 ธ.ค.","ที่เที่ยว","บ้านชมปรางค์ / พิพิธภัณฑ์ชุมชน","บ้านชมปรางค์ ศรีสัชนาลัย","ปิด 16:30"],["25 ธ.ค.","ร้านอาหาร","สะพานหยก","ร้านสะพานหยก สวรรคโลก"],["25 ธ.ค.","ร้านอาหาร","หมีข้าวพันผัก","หมีข้าวพันผัก สุโขทัย"],["25 ธ.ค.","ร้านอาหาร","Yuu eatery bar","Yuu eatery bar สวรรคโลก"],["25 ธ.ค.","ร้านอาหาร","FB Beef เนื้อ แอนด์ คราฟต์","FB Beef เนื้อ แอนด์ คราฟต์ สุโขทัย"],["25 ธ.ค.","ร้านอาหาร","ลาภรสสรรเสริญ","ลาภรสสรรเสริญ สวรรคโลก"],["25 ธ.ค.","ที่พัก","โรงแรมสวรรคบุรี บูติก","Swankaburi Boutique Hotel Sawankhalok","ถามเรื่องที่ชาร์จ EV"],["25 ธ.ค.","ที่พัก","เอนกาย บูทีค โฮเทล","เอนกาย บูทีค โฮเทล","ยังไม่รู้ที่ตั้ง ต้องโทรถาม"],
+["26 ธ.ค.","ที่เที่ยว","น้ำตกก้อหลวง","น้ำตกก้อหลวง อุทยานแห่งชาติแม่ปิง","เปิด 08:30"],["26 ธ.ค.","คาเฟ่","ครัวลี้","ครัวลี้ ลำพูน","ตามตารางไม่มีเวลาแวะ"],["26 ธ.ค.","คาเฟ่","Lomyen Cafe&Bar","Lomyen Cafe ลี้ ลำพูน","ตามตารางไม่มีเวลาแวะ"],["26 ธ.ค.","ร้านอาหาร","แพแก่งก้อ แอ๋ว + ยันต์","แพแก่งก้อ แอ๋ว + ยันต์","ปิด 17:00"],["26 ธ.ค.","ที่เที่ยว","ท่าเรือแก่งก้อ (ล่องเรือ)","แก่งก้อ อุทยานแห่งชาติแม่ปิง ลี้","ต้องจองเรือ"],["26 ธ.ค.","ร้านอาหาร","เดอะกรีนฟอร์เรสท์","เดอะกรีนฟอร์เรสท์ ลำพูน"],["26 ธ.ค.","ร้านอาหาร","เติ๋น","ร้านเติ๋น ลำพูน"],["26 ธ.ค.","คาเฟ่","อะนะตะการ์เดนชิล","อะนะตะการ์เดนชิล ลำพูน"],["26 ธ.ค.","ที่พัก","อยู่ยอง yoo yong","อยู่ยอง ลำพูน","ถามเรื่องที่ชาร์จ"],["26 ธ.ค.","ที่พัก","ศิริโฮเทล ลำพูน","ศิริโฮเทล ลำพูน","ถามเรื่องที่ชาร์จ"],["26 ธ.ค.","ที่พัก","The Srithong Hotel","The Srithong Hotel Lamphun","ถามเรื่องที่ชาร์จ"],
+["27 ธ.ค.","ที่เที่ยว","ประตูท่านาง","ประตูท่านาง ลำพูน"],["27 ธ.ค.","ที่เที่ยว","พิพิธภัณฑสถานแห่งชาติ หริภุญไชย","พิพิธภัณฑสถานแห่งชาติ หริภุญไชย ลำพูน","พุธ–อาทิตย์ 09:00–16:00"],["27 ธ.ค.","ร้านอาหาร","ขนมเส้นหม้อดิน","ขนมเส้นหม้อดิน ลำพูน"],["27 ธ.ค.","ร้านอาหาร","จริงใจแต้ By T.raku","จริงใจแต้ By T.raku ลำพูน","ควรจองโต๊ะ"],["27 ธ.ค.","ของหวาน","เฉาก๊วยมุกดา","เฉาก๊วยมุกดา ลำพูน"],["27 ธ.ค.","ที่เที่ยว","ศูนย์การเรียนรู้ลำพูนผ้าไหมไทย","ศูนย์การเรียนรู้ลำพูนผ้าไหมไทย","ต้องจอง workshop"],["27 ธ.ค.","ที่เที่ยว","MUM Dteuk Art Space (มุมตึก)","MUM Dteuk Art Space Lamphun"],["27 ธ.ค.","ที่เที่ยว","พิพิธภัณฑ์ชุมชนเมืองลำพูน","พิพิธภัณฑ์ชุมชนเมืองลำพูน"],["27 ธ.ค.","ที่เที่ยว","Terra Cotta Garden","Terra Cotta Garden Lamphun"],["27 ธ.ค.","ร้านอาหาร","ข้าวมันไก่ไทยแลนด์","ข้าวมันไก่ไทยแลนด์ ลำพูน"],["27 ธ.ค.","คาเฟ่","Aq Bur","Aq Bur Lamphun"],["27 ธ.ค.","คาเฟ่","Yann","Yann cafe Lamphun"],["27 ธ.ค.","ของหวาน","Jim's Ice cream","Jim's Ice cream Lamphun"],["27 ธ.ค.","ที่เที่ยว","วารีออนเซ็น แอท ศรีบัวบาน","Waree Onsen Sri Buaban Lamphun","เคาน์เตอร์เปิดถึง 18:00 โทรถามก่อน"],["27 ธ.ค.","คาเฟ่","ลายไม้คาเฟ่","ลายไม้คาเฟ่ ลำพูน"],["27 ธ.ค.","ร้านอาหาร","อมรา255","อมรา255 ลำพูน"],["27 ธ.ค.","ร้านอาหาร","PLU Restaurant บ้านพลู","PLU Restaurant บ้านพลู ลำพูน","ต้องจอง"],
+["28 ธ.ค.","ของฝาก","กาดทุ่งเกวียน","กาดทุ่งเกวียน ห้างฉัตร ลำปาง","08:00–17:00"],["28 ธ.ค.","ร้านอาหาร","ข้าวพันผัก indy","ข้าวพันผัก indy อุตรดิตถ์"],["28 ธ.ค.","ร้านอาหาร","ป้าสองข้าวพันผัก","ป้าสองข้าวพันผัก อุตรดิตถ์"],["28 ธ.ค.","ที่เที่ยว","ภูแก่งว่าว","ภูแก่งว่าว วังทอง พิษณุโลก","ทางเลือก ก บ่ายวันที่ 4"],["28 ธ.ค.","ไปไม่ทัน","ภูหินร่องกล้า (น้ำตกร่มเกล้า)","อุทยานแห่งชาติภูหินร่องกล้า","ไกล 121 กม. ไม่แนะนำทริปนี้"],["28 ธ.ค.","ไปไม่ทัน","โครงการพัฒนาป่าไม้ภูหินร่องกล้า","โครงการพัฒนาป่าไม้ ตามแนวทางพระราชดำริภูหินร่องกล้า","ไม่แนะนำทริปนี้"],["28 ธ.ค.","ที่เที่ยว","สวนชมน่าน","สวนชมน่าน พิษณุโลก"],["28 ธ.ค.","ที่เที่ยว","ไนท์บาซาร์ พิษณุโลก","ไนท์บาซาร์ พิษณุโลก"],["28 ธ.ค.","ร้านอาหาร","Beef House Yakiniku","Beef House Yakiniku Phitsanulok","11:00–21:00"],["28 ธ.ค.","บาร์","เก๊ะ (Gé Bar)","Gé Bar Phitsanulok","18:00–00:00"],["28 ธ.ค.","ร้านอาหาร","Made For Mouth","Made For Mouth Phitsanulok"],["28 ธ.ค.","ที่พัก","The Zense Boutique Hotel","The Zense Boutique Hotel Phitsanulok","มีที่ชาร์จ AC 22 kW แนะนำ"],["28 ธ.ค.","ที่พัก","Ezzen hotel","Ezzen hotel Phitsanulok","ไม่พบข้อมูลที่ชาร์จ"],
+["29 ธ.ค.","ร้านอาหาร","บ้านก๋ง ตลาดใต้","บ้านก๋ง ตลาดใต้ พิษณุโลก","07:00–15:00"],["29 ธ.ค.","ร้านอาหาร","ร้านเมขลา ข้าวพระรามลงสรง","เมขลา ข้าวพระรามลงสรง นครสวรรค์"],["29 ธ.ค.","ที่เที่ยว","พาสาน (ต้นแม่น้ำเจ้าพระยา)","พาสาน นครสวรรค์"],["29 ธ.ค.","คาเฟ่","สมถะ-สถาน","สมถะ-สถาน อินทร์บุรี","เคยขึ้นปิดชั่วคราว โทรเช็กก่อน"]];
+const CH=[["d1 d5","หลัก","EV Station PluZ นครสวรรค์","CCS2 120 kW 2 หัว · 24 ชม. · 4.3★","FFQQ+42V Nakhon Sawan"],["d1 d5","สำรอง","ReverSharger นครสวรรค์","CCS2 120 kW 2 หัว · 24 ชม.","FGF2+RFX Nakhon Sawan"],["d1 d5","สำรอง","PEA VOLTA ปากน้ำโพ","ยังไม่รู้ว่ามี CCS2 เช็กในแอป","P457+RXW Nakhon Sawan"],["d1 d4","หลัก","PTT Charging Station ท่าทอง","24 ชม. เช็กหัวในแอป","Q6V5+WV5 Phitsanulok"],["d1 d4","สำรอง","PTT Charging Station วัดจันทร์","24 ชม. · 4.0★","PTT Charging Station วัดจันทร์ พิษณุโลก"],["d1","ไม่จำเป็น","ปตท.หาดเสี้ยว (น้ำมัน+EV)","ปิด 22:00","ปตท.หาดเสี้ยว ศรีสัชนาลัย"],["d2","หลัก","EleXA ปั๊มพีที เถิน","CCS2 125 kW 2 หัว · 24 ชม. · 4.5★ จองคิวในแอป","ปั๊มน้ำมันพีที เถิน"],["d2","สำรอง","EleXA แม่ปะ เถิน","CCS2 150 kW 2 หัว · 24 ชม.","J69J+7W5 Thoen Lampang"],["d2","สำรอง","EV Station PluZ แม่ปะ เถิน","รีวิวน้อย 3.0★","J69M+HQC Thoen Lampang"],["d2","ทางเลือก ก","PEA VOLTA ฮอด","CCS2 26 kW หัวเดียว · 24 ชม. · 4.8★","5JF6+29 Hang Dong, Hot District, Chiang Mai"],["d2","ทางเลือก ข","PTT EV Station PluZ จอมทอง","เช็กหัว CCS2 ในแอป PTT EV","CMPQ+942 Chom Thong Chiang Mai"],["d2","สำรอง","Altervim Super Charge โลตัสจอมทอง","สำรองในจอมทอง","Altervim Super Charge Lotus Chom Thong"],["d1","ไม่มีในสวรรคโลก","EA Anywhere Global House สุโขทัย","ใกล้สุด ~35 กม. ย้อนทาง ปิด 20:00 ไม่แนะนำ","EA Anywhere Global House Sukhothai"],["d2 d3","ข้ามคืน (ทิ้งรถ + Grab)","ReverSharger ลำพูน (ซุปเปอร์ไฮเวย์)","CCS2 120 kW + Type 2 AC · 24 ชม. · ห่างเมืองเก่า ~4 กม.","H2CV+3G6 Lamphun"],["d2 d3","หลัก","PTT EV Station PluZ ลำพูน (ไฮเวย์)","24 ชม. · 5.0★","H2CW+94F Lamphun"],["d2 d3","สำรอง","PTT EV Station PluZ บิ๊กซี ลำพูน","24 ชม.","H2RR+CJX Lamphun"],["d2 d3","สำรอง","Evolt ป่าสัก ลำพูน","CCS2 150 kW 2 หัว · 24 ชม.","G3V7+352 Lamphun"],["d4","หลัก","PTT Charging Station ป่าเซ่า อุตรดิตถ์","24 ชม. · 4.5★","H4WG+FWJ Uttaradit"],["d4","สำรอง","EleXA อุตรดิตถ์ (ทล.11)","CCS2 125 kW 2 หัว · 4.6★","J42F+VH7 Uttaradit"],["d4","สำรอง","ReverSharger ถ.พิษณุโลก–เด่นชัย","CCS2 120 kW 4 หัว · 4.9★","ReverSharger 145 Phitsanulok-Denchai Rd Uttaradit"],["d4","หลัก (ค้างคืน)","The Zense Boutique Hotel","AC 22 kW 2 หัว","The Zense Boutique Hotel Phitsanulok"],["d5","หลัก (ต้องชาร์จ)","ปตท.อินทร์บุรี (น้ำมัน+EV)","24 ชม. เช็กหัวในแอป","ปตท. อินทร์บุรี น้ำมัน+EV"],["d5","สำรอง","EA Anywhere อินทร์บุรี","CCS2 150 kW หัวเดียว · 3.6★","EA Anywhere Charging Station อินทร์บุรี"],["d5","ตัดออก","PEA VOLTA น้ำตาล","ไม่มีหัว CCS2 ใช้กับ Atto 3 แบบเร็วไม่ได้","X9J4+GR6 In Buri"],["d5","ฉุกเฉิน","EV Station PluZ บิ๊กซี บ้านกรด","2.8★ ใช้เฉพาะฉุกเฉิน","8J96+7VV Bang Pa-in"]];
+
+const enc=encodeURIComponent,esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dir=(o,d)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(d)}&travelmode=driving`;
+const srch=q=>`https://www.google.com/maps/search/?api=1&query=${enc(q)}`;
+const K="tripAtto3v1";let S={tab:"d1",plan:{d2:"A",d4:"A"},ov:{},pick:{},range:300,minp:25};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+$("range").value=S.range;$("minp").value=S.minp;
+S.night=S.night||{};
+const NIGHT={d1:["n1","ชาร์จข้ามคืนที่สวรรคโลก (สายชาร์จพกพา)","ต้องโทรยืนยันกับโรงแรมว่าให้เสียบปลั๊กได้"],d2:["n2","ชาร์จข้ามคืนที่ลำพูน คืนที่ 26","ที่พัก / PluZ บิ๊กซี / ทิ้งรถ + Grab"],d3:["n3","ชาร์จข้ามคืนที่ลำพูน คืนที่ 27","แทนการแวะ PluZ หลังออนเซ็น"]};
+const active=d=>d.items.filter(i=>(!i.p||S.plan[d.id]===i.p)&&(!i.nt||S.night[i.nt])&&(!i.un||!S.night[i.un]));
+function chMin(a,b,rate){if(b<=a)return 0;if(rate==="ac")return Math.round((b-a)/11.5*60);if(rate==="granny")return Math.round((b-a)/4.3*60);if(rate==="slow")return Math.round((b-a)*1.4);
+  const lo=Math.max(0,Math.min(b,80)-a),hi=Math.max(0,b-Math.max(a,80));return Math.round(lo*0.65+hi*1.3)}
+// whole-trip battery chain
+function compute(){let bat=100,out={};for(const d of DAYS){const r=[];let km=0;
+  for(const i of active(d)){if(i.k==="d"){const ov=S.ov[d.id+i.id];const st=ov!=null&&ov!==""?+ov:bat;const end=Math.round(st-i.km*i.f/S.range*100);
+      r.push({i,st,end,km0:km,km1:km+i.km,ov:ov!=null&&ov!==""});km+=i.km;bat=end}
+    else if(i.k==="c"){const st=bat;const tg=Math.max(st,i.tg);r.push({i,st,end:tg,km0:km,km1:km,min:chMin(st,tg,i.rate)});bat=tg}
+    else r.push({i,km0:km,km1:km})}
+  out[d.id]={rows:r,km}}return out}
+function renderTabs(){$("tabs").innerHTML=DAYS.map(d=>`<button class="tab" role="tab" data-t="${d.id}" aria-selected="${S.tab===d.id}">${d.tab}</button>`).join("")+`<button class="tab" role="tab" data-t="all" aria-selected="${S.tab==="all"}">ภาพรวม</button>`}
+function batBar(st,end){const lo=Math.min(st,end),hi=Math.max(st,end),bad=end<S.minp;
+  return `<div class="bar"><i style="left:0;width:${Math.max(0,lo)}%;background:${bad?"var(--low)":"var(--ok)"}"></i><i style="left:${Math.max(0,lo)}%;width:${hi-Math.max(0,lo)}%;background:${end>st?"var(--chg)":"color-mix(in srgb,var(--ok) 30%,transparent)"}"></i></div>`}
+function item(row,d){const i=row.i;const mapBtn=i.at?`<a class="btn" href="${srch(i.at)}" target="_blank" rel="noopener">เปิดแผนที่</a>`:"";
+  if(i.k==="d"){const bad=row.end<S.minp;return `<li class="it"><div class="tm">${esc(i.t)}<small>${esc(i.dr)}</small></div><div>
+    <h4>${esc(i.h)}</h4><div class="meta"><span><b>${i.km}</b> กม.</span>${i.f>1?`<span>ทางเขา ×${i.f}</span>`:""}<span>ใช้แบต ~${Math.round(i.km*i.f/S.range*100)}%</span></div>
+    <div class="bat"><span class="pct">${row.st}%</span>${batBar(row.st,row.end)}<span class="pct ${bad?"low":"ok"}">${row.end}%</span></div>
+    <div class="real"><label>แบตจริงตอนออก <input type="number" inputmode="numeric" data-ov="${d.id+i.id}" value="${row.ov?row.st:""}" placeholder="${row.st}"> %</label>${row.ov?`<span>· ใช้ค่าจริงที่กรอก</span>`:""}</div>
+    ${bad?`<p class="note" style="color:var(--low)">ถึงด้วยแบตต่ำกว่า ${S.minp}%</p>`:""}${i.n?`<p class="note">${esc(i.n)}</p>`:""}
+    <div class="acts">${i.o?`<a class="btn go" href="${dir(i.o,i.to)}" target="_blank" rel="noopener">นำทาง</a>`:""}</div></div></li>`}
+  if(i.k==="c")return `<li class="it charge"><div class="tm">${esc(i.t)}<small>ชาร์จ</small></div><div><h4>${esc(i.h)}</h4>
+    <div class="bat"><span class="pct">${row.st}%</span>${batBar(row.st,row.end)}<span class="pct ok">${row.end}%</span></div>
+    <div class="meta"><span>${!row.min?"ไม่ต้องชาร์จ":row.min>90?`ประมาณ <b>${(row.min/60).toFixed(1)}</b> ชม.${i.rate==="granny"?" (สายพกพา ~4%/ชม.)":i.rate==="ac"?" (AC ~7 kW)":""}`:`ประมาณ <b>${row.min}</b> นาที`}</span></div>
+    ${i.n?`<p class="note">${esc(i.n)}</p>`:""}<div class="acts">${mapBtn}</div></div></li>`;
+  return `<li class="it"><div class="tm">${esc(i.t)}</div><div><h4>${esc(i.h)}</h4>${i.n?`<p class="note">${esc(i.n)}</p>`:""}${mapBtn?`<div class="acts">${mapBtn}</div>`:""}</div></li>`}
+function advice(C){const r=C.d2.rows.find(x=>x.i.id==="kk");if(!r)return"";const b=r.st;
+  let t,bad=false;if(b>=65)t=`แบตตอนออกจากแก่งก้อ <b>${b}%</b> → ไปได้ทั้ง 2 ทาง แนะนำ <b>ข จอมทอง</b> (ถึงลำพูนแบตเกือบเต็ม)`;
+  else if(b>=50){t=`แบตตอนออกจากแก่งก้อ <b>${b}%</b> → ไป <b>ก ฮอด</b>`;bad=S.plan.d2==="B"}
+  else{t=`แบตตอนออกจากแก่งก้อ <b>${b}%</b> ต่ำกว่า 50% → เสียบสายชาร์จพกพาที่แพต่อจนได้ 50% ก่อนออก`;bad=true}
+  if(bad&&S.plan.d2==="B"&&b<65)t+=" · ตอนนี้เลือกทาง ข อยู่ ซึ่งแบตไม่พอ";
+  return `<div class="advice${bad?" bad":""}">${t}<br><small>กรอก % จริงที่ช่อง "แบตจริงตอนออก" ของขาแก่งก้อ แล้วคำแนะนำจะเปลี่ยนตาม · ดู % แบต อย่าดูระยะบนหน้าจอ</small></div>`}
+function planBox(d,C){const p=PLANQ[d.id];if(!p)return"";const b=k=>`<button data-plan="${d.id}" data-v="${k}" aria-pressed="${S.plan[d.id]===k}">${p[k][0]}<small>${p[k][1]}</small></button>`;
+  return `<div class="plan"><h3>${p.q}</h3><div class="seg">${b("A")}${b("B")}</div>${d.id==="d2"?advice(C):""}</div>`}
+function chart(rows){const s=document.querySelector(".fig svg");if(!s)return;const W=s.clientWidth,H=s.clientHeight;const L=34,R=14,T=14,B=narrow()?20:44;
+  const tot=Math.max(1,rows.at(-1)?.km1||1),x=k=>L+(W-L-R)*k/tot,y=p=>T+(H-T-B)*(1-Math.max(0,Math.min(100,p))/100);
+  let pts=[],lab="";for(const r of rows){if(r.st==null)continue;pts.push([x(r.km0),y(r.st)],[x(r.km1),y(r.end)])}
+  let ticks=[0,25,50,75,100].map(p=>`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)"/><text x="${L-6}" y="${y(p)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${p}</text>`).join("");
+  const mn=`<line x1="${L}" x2="${W-R}" y1="${y(S.minp)}" y2="${y(S.minp)}" stroke="var(--low)" stroke-dasharray="4 4"/>`;
+  const area=pts.length?`<path d="M${pts.map(p=>p.join(",")).join("L")}L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z" fill="color-mix(in srgb,var(--ok) 14%,transparent)"/><path d="M${pts.map(p=>p.join(",")).join("L")}" fill="none" stroke="var(--ok)" stroke-width="2.5"/>`:"";
+  let last=-99;for(const r of rows){if(r.i.k!=="d")continue;const X=x(r.km1);const c=r.end<S.minp?"var(--low)":"var(--ink)";
+    lab+=`<circle cx="${X}" cy="${y(r.end)}" r="4" fill="${c}"/>`;if(X-last>46){lab+=`<text x="${X}" y="${y(r.end)-8}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${r.end}%</text>`;
+    if(!narrow())lab+=`<text x="${X}" y="${H-24}" text-anchor="middle" font-size="11" fill="var(--mut)">${esc(r.i.s)}</text>`;last=X}}
+  for(const r of rows)if(r.i.k==="c"&&r.end>r.st)lab+=`<line x1="${x(r.km0)}" x2="${x(r.km0)}" y1="${y(r.st)}" y2="${y(r.end)}" stroke="var(--chg)" stroke-width="4" stroke-linecap="round"/>`;
+  s.innerHTML=ticks+mn+area+lab+`<text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--mut)">${tot} กม.</text>`}
+const narrow=()=>innerWidth<520;
+function renderDay(d,C){const c=C[d.id];const rows=c.rows;const drives=rows.filter(r=>r.i.k==="d");const low=Math.min(...drives.map(r=>r.end));
+  const nch=rows.filter(r=>r.i.k==="c"&&r.end>r.st).length;const wps=drives.filter(r=>r.i.o);
+  const route=wps.length?`https://www.google.com/maps/dir/?api=1&origin=${enc(wps[0].i.o)}&destination=${enc(wps.at(-1).i.to)}&travelmode=driving${wps.length>1?"&waypoints="+wps.slice(0,-1).map(r=>enc(r.i.to)).join("%7C"):""}`:"";
+  const places=PLACES.filter(p=>p[0]===d.tab);
+  return `<div class="dayhead"><div><h2>${d.title}</h2><div style="color:var(--mut)">${d.route}</div></div>
+   <div class="kpi"><span>ขับ <b>${c.km} กม.</b></span><span>ชาร์จ <b>${nch} ครั้ง</b></span><span>แบตต่ำสุด <b style="color:${low<S.minp?"var(--low)":"var(--ok)"}">${low}%</b></span></div></div>
+   <div class="fig"><svg aria-label="กราฟแบตตลอดวัน"></svg></div>
+   <div class="acts" style="margin:-4px 0 14px">${route?`<a class="btn go" href="${route}" target="_blank" rel="noopener">เปิดเส้นทางทั้งวันใน Google Maps</a>`:""}${Object.keys(S.ov).some(k=>k.startsWith(d.id))?`<button class="btn" data-reset="${d.id}">ล้างแบตจริงที่กรอกของวันนี้</button>`:""}</div>
+   ${planBox(d,C)}${nightBox(d)}<ol class="list">${rows.map(r=>item(r,d)).join("")}</ol>
+   <section class="sec"><h3>สถานที่ตัวเลือกวันนี้ <small style="font-weight:400;font-size:14px;color:var(--mut)">ติ๊กอันที่จะไป</small></h3><div class="pl">${places.map(placeCard).join("")}</div></section>
+   <section class="sec"><h3>จุดชาร์จวันนี้</h3><div class="pl">${CH.filter(x=>x[0].split(" ").includes(d.id)).map(chCard).join("")}</div></section>`}
+function nightBox(d){const n=NIGHT[d.id];if(!n)return"";return `<div class="plan"><h3>ชาร์จข้ามคืน</h3><label class="pc" style="border:0;padding:0;background:none"><input type="checkbox" data-night="${n[0]}" ${S.night[n[0]]?"checked":""}><span><span class="n">${n[1]}</span><br><span class="d">${n[2]} · เปิดแล้วแบตและเวลาชาร์จวันถัดไปคำนวณใหม่</span></span><span></span></label></div>`}
+function placeCard(p){const id=p[2];return `<label class="pc"><input type="checkbox" data-pick="${esc(id)}" ${S.pick[id]?"checked":""}><span><span class="n">${esc(p[2])}</span><br><span class="d"><span class="tag">${esc(p[1])}</span>${esc(p[4]||"")}</span></span><a class="btn" href="${srch(p[3])}" target="_blank" rel="noopener">แผนที่</a></label>`}
+function chCard(x){const cls=/หลัก|ทางเลือก/.test(x[1])?"main":/ตัดออก/.test(x[1])?"cut":"";return `<div class="pc"><span></span><span><span class="n">${esc(x[2])}</span><br><span class="d"><span class="role ${cls}">${esc(x[1])}</span> · ${esc(x[3])}</span></span><a class="btn" href="${srch(x[4])}" target="_blank" rel="noopener">แผนที่</a></div>`}
+function renderAll(C){const tot=DAYS.reduce((a,d)=>a+C[d.id].km,0);const picked=PLACES.filter(p=>S.pick[p[2]]);
+  return `<div class="dayhead"><div><h2>ภาพรวม 5 วัน</h2><div style="color:var(--mut)">ตามแผนที่เลือกไว้ตอนนี้</div></div><div class="kpi"><span>ระยะรวม <b>${tot.toLocaleString()} กม.</b></span><span>เลือกไว้ <b>${picked.length} ที่</b></span></div></div>
+  <ol class="list">${DAYS.map(d=>{const r=C[d.id].rows.filter(x=>x.i.k==="d");const low=Math.min(...r.map(x=>x.end));
+   return `<li class="it"><div class="tm">${d.tab}<small>${C[d.id].km} กม.</small></div><div><h4>${d.route}</h4><div class="meta"><span>แบตต่ำสุด <b style="color:${low<S.minp?"var(--low)":"var(--ok)"}">${low}%</b></span>${PLANQ[d.id]?`<span>แผน: <b>${PLANQ[d.id][S.plan[d.id]][0]}</b></span>`:""}</div><div class="acts"><button class="btn" data-go="${d.id}">ดูวันนี้</button></div></div></li>`}).join("")}</ol>
+  <section class="sec"><h3>ที่ที่เลือกจะไป</h3>${picked.length?`<div class="pl">${picked.map(placeCard).join("")}</div>`:`<p style="color:var(--mut)">ยังไม่ได้ติ๊กสถานที่ ไปติ๊กในแต่ละวันได้</p>`}</section>
+  <p class="foot">ระยะ/เวลาขับจาก Google Maps เช็ก 26 พ.ย. 2026 ยังไม่รวมรถติดช่วงเทศกาล · แบตคำนวณจากระยะวิ่งจริงที่ตั้งไว้ด้านบน × ตัวคูณทางเขา · เวลาชาร์จเป็นค่าประมาณ (DC ~0.65 นาที/% ถึง 80%, ~1.3 นาที/% ช่วง 80–100%, PEA ฮอด ~1.4 นาที/%) · ข้อมูลชุดเดียวกับชีท "ตรวจแล้ว" ถ้าแก้ในชีท หน้านี้ไม่เปลี่ยนตาม</p>`}
+let C;function render(){C=compute();renderTabs();const d=DAYS.find(x=>x.id===S.tab);$("main").innerHTML=d?renderDay(d,C):renderAll(C);if(d)chart(C[d.id].rows);save()}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-t],[data-plan],[data-reset],[data-go]");if(!t)return;
+  if(t.dataset.t){S.tab=t.dataset.t;render();scrollTo({top:0})}
+  else if(t.dataset.plan){S.plan[t.dataset.plan]=t.dataset.v;render()}
+  else if(t.dataset.reset){for(const k in S.ov)if(k.startsWith(t.dataset.reset))delete S.ov[k];render()}
+  else if(t.dataset.go){S.tab=t.dataset.go;render();scrollTo({top:0})}});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.ov!==undefined){const v=t.value.trim();if(v===""||isNaN(+v))delete S.ov[t.dataset.ov];else S.ov[t.dataset.ov]=Math.max(0,Math.min(100,+v));render()}
+  else if(t.dataset.night!==undefined){if(t.checked)S.night[t.dataset.night]=1;else delete S.night[t.dataset.night];render()}
+  else if(t.dataset.pick!==undefined){if(t.checked)S.pick[t.dataset.pick]=1;else delete S.pick[t.dataset.pick];save();if(S.tab==="all")render()}
+  else if(t.id==="range"||t.id==="minp"){const v=+t.value;if(v>0){S[t.id]=v;render()}}});
+const ro=new ResizeObserver(()=>{const d=DAYS.find(x=>x.id===S.tab);if(d&&C)chart(C[d.id].rows)});ro.observe(document.body);
+if(location.hash&&/^#(d[1-5]|all)$/.test(location.hash))S.tab=location.hash.slice(1);
+render();
+}
+</script>
+</body>
+</html>
